@@ -103,7 +103,7 @@ const Header = () => {
                   <Camera className="h-6 w-6 text-blue-600" />
                   <span className="text-lg font-bold">TruckGallery</span>
                 </div>
-                <nav className="space-y-2">
+                <nav className="space-y-2 mb-6">
                   {navigation.map((item) => {
                     const Icon = item.icon;
                     return (
@@ -123,6 +123,50 @@ const Header = () => {
                     );
                   })}
                 </nav>
+                
+                {/* Mobile Language Selector */}
+                <div className="mb-4">
+                  <LanguageSelector />
+                </div>
+                
+                {/* Mobile Auth Section */}
+                <div className="border-t pt-4">
+                  {isAuthenticated ? (
+                    <div className="space-y-2">
+                      <div className="flex items-center space-x-2 px-3 py-2">
+                        <Badge variant="secondary" className="bg-green-100 text-green-800">
+                          <User className="h-3 w-3 mr-1" />
+                          {user?.name}
+                        </Badge>
+                      </div>
+                      <Button
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => {
+                          logout();
+                          setIsOpen(false);
+                        }}
+                        className="w-full justify-start"
+                      >
+                        <LogOut className="h-4 w-4 mr-2" />
+                        {t('logout')}
+                      </Button>
+                    </div>
+                  ) : (
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      onClick={() => {
+                        setLoginModalOpen(true);
+                        setIsOpen(false);
+                      }}
+                      className="w-full justify-start"
+                    >
+                      <LogIn className="h-4 w-4 mr-2" />
+                      {t('login')}
+                    </Button>
+                  )}
+                </div>
               </SheetContent>
             </Sheet>
           </div>
