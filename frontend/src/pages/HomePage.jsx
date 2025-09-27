@@ -7,34 +7,37 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
 
 const HomePage = () => {
+  const { t } = useLanguage();
+  const { canUpload } = useAuth();
+
   const features = [
     {
       icon: Upload,
-      title: 'Subida Fácil',
-      description: 'Sube múltiples fotos de una vez con nuestra interfaz intuitiva'
+      title: t('easyUpload'),
+      description: t('easyUploadDesc')
     },
     {
       icon: Grid3X3,
-      title: 'Organización Smart',
-      description: 'Organiza tus fotos por categorías automáticamente'
+      title: t('smartOrganization'),
+      description: t('smartOrganizationDesc')
     },
     {
       icon: Album,
-      title: 'Álbumes Personalizados',
-      description: 'Crea álbumes temáticos para diferentes tipos de camiones'
+      title: t('customAlbums'),
+      description: t('customAlbumsDesc')
     },
     {
       icon: Shield,
-      title: 'Almacenamiento Seguro',
-      description: 'Tus fotos están protegidas con tecnología de última generación'
+      title: t('secureStorage'),
+      description: t('secureStorageDesc')
     }
   ];
 
   const stats = [
-    { label: 'Fotos Subidas', value: '10,000+' },
-    { label: 'Usuarios Activos', value: '500+' },
-    { label: 'Categorías', value: '25+' },
-    { label: 'Álbumes Creados', value: '1,200+' }
+    { label: t('photosUploaded'), value: '10,000+' },
+    { label: t('activeUsers'), value: '500+' },
+    { label: t('categories'), value: '8+' },
+    { label: t('albumsCreated'), value: '1,200+' }
   ];
 
   return (
