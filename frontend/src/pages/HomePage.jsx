@@ -48,24 +48,25 @@ const HomePage = () => {
           <div className="max-w-3xl mx-auto">
             <Camera className="h-20 w-20 text-blue-600 mx-auto mb-8" />
             <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
-              Tu Galería de Camiones
-              <span className="text-blue-600 block">Organizada y Accesible</span>
+              {t('heroTitle')}
+              <span className="text-blue-600 block">{t('heroSubtitle')}</span>
             </h1>
             <p className="text-xl text-gray-600 mb-8 leading-relaxed">
-              Sube, organiza y gestiona todas tus fotos de camiones en un solo lugar. 
-              Accede desde cualquier dispositivo, en cualquier momento.
+              {t('heroDescription')}
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
-              <Link to="/upload">
-                <Button size="lg" className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700">
-                  <Upload className="mr-2 h-5 w-5" />
-                  Subir Fotos
-                </Button>
-              </Link>
+              {canUpload() && (
+                <Link to="/upload">
+                  <Button size="lg" className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700">
+                    <Upload className="mr-2 h-5 w-5" />
+                    {t('uploadPhotos')}
+                  </Button>
+                </Link>
+              )}
               <Link to="/gallery">
                 <Button size="lg" variant="outline" className="w-full sm:w-auto">
                   <Grid3X3 className="mr-2 h-5 w-5" />
-                  Ver Galería
+                  {t('viewGallery')}
                 </Button>
               </Link>
             </div>
