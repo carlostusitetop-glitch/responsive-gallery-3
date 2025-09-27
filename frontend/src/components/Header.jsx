@@ -2,17 +2,25 @@ import React, { useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { Button } from './ui/button';
 import { Sheet, SheetContent, SheetTrigger } from './ui/sheet';
-import { Camera, Menu, Upload, Grid3X3, Album, Home } from 'lucide-react';
+import { Badge } from './ui/badge';
+import { Camera, Menu, Upload, Grid3X3, Album, Home, LogIn, LogOut, User } from 'lucide-react';
+import { useLanguage } from '../contexts/LanguageContext';
+import { useAuth } from '../contexts/AuthContext';
+import LanguageSelector from './LanguageSelector';
+import LoginModal from './LoginModal';
 
 const Header = () => {
   const location = useLocation();
   const [isOpen, setIsOpen] = useState(false);
+  const [loginModalOpen, setLoginModalOpen] = useState(false);
+  const { t } = useLanguage();
+  const { user, isAuthenticated, canUpload, logout } = useAuth();
 
   const navigation = [
-    { name: 'Inicio', href: '/', icon: Home },
-    { name: 'Galería', href: '/gallery', icon: Grid3X3 },
-    { name: 'Álbumes', href: '/albums', icon: Album },
-    { name: 'Subir Fotos', href: '/upload', icon: Upload },
+    { name: t('home'), href: '/', icon: Home },
+    { name: t('gallery'), href: '/gallery', icon: Grid3X3 },
+    { name: t('albums'), href: '/albums', icon: Album },
+    ...(canUpload() ? [{ name: t('upload'), href: '/upload', icon: Upload }] : []),
   ];
 
   const isActive = (href) => location.pathname === href;
