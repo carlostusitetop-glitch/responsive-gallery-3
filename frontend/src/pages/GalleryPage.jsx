@@ -9,6 +9,7 @@ import { mockPhotos, mockCategories } from '../mockData';
 import { useLanguage } from '../contexts/LanguageContext';
 
 const GalleryPage = () => {
+  const { t } = useLanguage();
   const [photos] = useState(mockPhotos);
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCategory, setSelectedCategory] = useState('all');
