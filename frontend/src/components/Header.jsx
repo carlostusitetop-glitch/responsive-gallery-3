@@ -174,6 +174,10 @@ const Header = () => {
         </div>
       </div>
     </header>
+
+    {/* Login Modal */}
+    <LoginModal isOpen={loginModalOpen} onClose={() => setLoginModalOpen(false)} />
+    </>
   );
 };
 
