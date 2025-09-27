@@ -135,8 +135,8 @@ const GalleryPage = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Galería de Fotos</h1>
-          <p className="text-gray-600">Explora y gestiona tu colección de fotos de camiones</p>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">{t('photoGallery')}</h1>
+          <p className="text-gray-600">{t('exploreCollection')}</p>
         </div>
 
         {/* Filters and Search */}
