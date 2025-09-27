@@ -131,17 +131,26 @@ const HomePage = () => {
       <section className="py-20 bg-blue-600">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
-            ¿Listo para organizar tu colección?
+            {t('readyToOrganize')}
           </h2>
           <p className="text-xl text-blue-100 mb-8">
-            Comienza a subir tus fotos y organízalas por categorías en minutos
+            {t('startUploading')}
           </p>
-          <Link to="/upload">
-            <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100">
-              <Upload className="mr-2 h-5 w-5" />
-              Empezar Ahora
-            </Button>
-          </Link>
+          {canUpload() ? (
+            <Link to="/upload">
+              <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100">
+                <Upload className="mr-2 h-5 w-5" />
+                {t('startNow')}
+              </Button>
+            </Link>
+          ) : (
+            <Link to="/gallery">
+              <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100">
+                <Grid3X3 className="mr-2 h-5 w-5" />
+                {t('viewGallery')}
+              </Button>
+            </Link>
+          )}
         </div>
       </section>
     </div>
