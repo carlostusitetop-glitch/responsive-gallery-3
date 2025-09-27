@@ -190,7 +190,7 @@ const GalleryPage = () => {
         {/* Results Info */}
         <div className="mb-6">
           <p className="text-gray-600">
-            Mostrando {filteredPhotos.length} de {photos.length} fotos
+            {t('showing')} {filteredPhotos.length} {t('of')} {photos.length} {t('photos')}
           </p>
         </div>
 
