@@ -1,0 +1,321 @@
+import React, { useState, useRef } from 'react';
+import { Card, CardContent } from '../components/ui/card';
+import { Button } from '../components/ui/button';
+import { Input } from '../components/ui/input';
+import { Badge } from '../components/ui/badge';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
+import { Textarea } from '../components/ui/textarea';
+import { Progress } from '../components/ui/progress';
+import { Upload, X, Image, Check, AlertCircle, Plus } from 'lucide-react';
+import { mockCategories } from '../mockData';
+
+const UploadPage = () => {
+  const [dragOver, setDragOver] = useState(false);
+  const [files, setFiles] = useState([]);
+  const [uploading, setUploading] = useState(false);
+  const [uploadProgress, setUploadProgress] = useState(0);
+  const fileInputRef = useRef(null);
+
+  const handleDragOver = (e) => {
+    e.preventDefault();
+    setDragOver(true);
+  };
+
+  const handleDragLeave = (e) => {
+    e.preventDefault();
+    setDragOver(false);
+  };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    setDragOver(false);
+    const droppedFiles = Array.from(e.dataTransfer.files);
+    handleFiles(droppedFiles);
+  };
+
+  const handleFileSelect = (e) => {
+    const selectedFiles = Array.from(e.target.files);
+    handleFiles(selectedFiles);
+  };
+
+  const handleFiles = (newFiles) => {
+    const imageFiles = newFiles.filter(file => file.type.startsWith('image/'));
+    const fileObjects = imageFiles.map((file, index) => ({
+      id: Date.now() + index,
+      file,
+      name: file.name,
+      size: file.size,
+      preview: URL.createObjectURL(file),
+      category: '',
+      title: file.name.replace(/\.[^/.]+$/, ''),
+      tags: '',
+      status: 'pending'
+    }));
+    setFiles(prev => [...prev, ...fileObjects]);
+  };
+
+  const removeFile = (id) => {
+    setFiles(files.filter(file => file.id !== id));
+  };
+
+  const updateFileData = (id, field, value) => {
+    setFiles(files.map(file => 
+      file.id === id ? { ...file, [field]: value } : file
+    ));
+  };
+
+  const simulateUpload = () => {
+    setUploading(true);
+    setUploadProgress(0);
+    
+    const interval = setInterval(() => {
+      setUploadProgress(prev => {
+        if (prev >= 100) {
+          clearInterval(interval);
+          setUploading(false);
+          // Marcar archivos como subidos
+          setFiles(files.map(file => ({ ...file, status: 'uploaded' })));
+          return 100;
+        }
+        return prev + 10;
+      });
+    }, 200);
+  };
+
+  const handleUpload = () => {
+    if (files.length === 0) return;
+    
+    // Validar que todos los archivos tengan categoría
+    const filesWithoutCategory = files.filter(file => !file.category);
+    if (filesWithoutCategory.length > 0) {
+      alert('Por favor, asigna una categoría a todas las fotos antes de subir.');
+      return;
+    }
+
+    simulateUpload();
+  };
+
+  const formatFileSize = (bytes) => {
+    if (bytes === 0) return '0 Bytes';
+    const k = 1024;
+    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+    const i = Math.floor(Math.log(bytes) / Math.log(k));
+    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+  };
+
+  const FilePreview = ({ file }) => (
+    <Card className="mb-4">
+      <CardContent className="p-4">
+        <div className="flex items-start space-x-4">
+          <div className="relative flex-shrink-0">
+            <img
+              src={file.preview}
+              alt={file.name}
+              className="w-20 h-20 object-cover rounded-lg"
+            />
+            {file.status === 'uploaded' && (
+              <div className="absolute -top-2 -right-2 bg-green-500 text-white rounded-full p-1">
+                <Check className="h-3 w-3" />
+              </div>
+            )}
+          </div>
+          
+          <div className="flex-1 space-y-3">
+            <div className="flex items-center justify-between">
+              <div>
+                <p className="font-medium text-gray-900 truncate max-w-xs">{file.name}</p>
+                <p className="text-sm text-gray-500">{formatFileSize(file.size)}</p>
+              </div>
+              <Button
+                size="icon"
+                variant="ghost"
+                onClick={() => removeFile(file.id)}
+                disabled={uploading}
+              >
+                <X className="h-4 w-4" />
+              </Button>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+              <div>
+                <label className="block text-xs font-medium text-gray-700 mb-1">
+                  Título
+                </label>
+                <Input
+                  value={file.title}
+                  onChange={(e) => updateFileData(file.id, 'title', e.target.value)}
+                  placeholder="Título de la foto"
+                  disabled={uploading}
+                  className="text-sm"
+                />
+              </div>
+              
+              <div>
+                <label className="block text-xs font-medium text-gray-700 mb-1">
+                  Categoría *
+                </label>
+                <Select
+                  value={file.category}
+                  onValueChange={(value) => updateFileData(file.id, 'category', value)}
+                  disabled={uploading}
+                >
+                  <SelectTrigger className="text-sm">
+                    <SelectValue placeholder="Seleccionar" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {mockCategories.map(category => (
+                      <SelectItem key={category.id} value={category.name}>
+                        {category.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              
+              <div>
+                <label className="block text-xs font-medium text-gray-700 mb-1">
+                  Etiquetas
+                </label>
+                <Input
+                  value={file.tags}
+                  onChange={(e) => updateFileData(file.id, 'tags', e.target.value)}
+                  placeholder="Ej: nuevo, rojo, 2024"
+                  disabled={uploading}
+                  className="text-sm"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+  );
+
+  return (
+    <div className="min-h-screen bg-gray-50 py-8">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">Subir Fotos</h1>
+          <p className="text-gray-600">Arrastra y suelta tus fotos o selecciona archivos desde tu dispositivo</p>
+        </div>
+
+        {/* Upload Area */}
+        <Card className="mb-8">
+          <CardContent className="p-8">
+            <div
+              className={`border-2 border-dashed rounded-lg p-8 text-center transition-colors ${
+                dragOver
+                  ? 'border-blue-400 bg-blue-50'
+                  : 'border-gray-300 hover:border-gray-400'
+              }`}
+              onDragOver={handleDragOver}
+              onDragLeave={handleDragLeave}
+              onDrop={handleDrop}
+            >
+              <input
+                ref={fileInputRef}
+                type="file"
+                multiple
+                accept="image/*"
+                onChange={handleFileSelect}
+                className="hidden"
+              />
+              
+              <Upload className="h-12 w-12 text-gray-400 mx-auto mb-4" />
+              <h3 className="text-lg font-semibold text-gray-900 mb-2">
+                Arrastra tus fotos aquí
+              </h3>
+              <p className="text-gray-600 mb-4">
+                o haz clic para seleccionar archivos desde tu dispositivo
+              </p>
+              <Button
+                onClick={() => fileInputRef.current?.click()}
+                disabled={uploading}
+              >
+                <Plus className="mr-2 h-4 w-4" />
+                Seleccionar Archivos
+              </Button>
+              
+              <div className="mt-4 text-sm text-gray-500">
+                Formatos soportados: JPG, PNG, GIF, WebP (Máx. 10MB por archivo)
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+
+        {/* Selected Files */}
+        {files.length > 0 && (
+          <div className="mb-8">
+            <div className="flex items-center justify-between mb-6">
+              <h2 className="text-xl font-semibold text-gray-900">
+                Archivos Seleccionados ({files.length})
+              </h2>
+              <div className="flex space-x-2">
+                <Button
+                  variant="outline"
+                  onClick={() => setFiles([])}
+                  disabled={uploading}
+                >
+                  Limpiar Todo
+                </Button>
+                <Button
+                  onClick={handleUpload}
+                  disabled={uploading || files.length === 0}
+                  className="bg-blue-600 hover:bg-blue-700"
+                >
+                  {uploading ? 'Subiendo...' : 'Subir Fotos'}
+                </Button>
+              </div>
+            </div>
+
+            {/* Upload Progress */}
+            {uploading && (
+              <Card className="mb-6">
+                <CardContent className="p-4">
+                  <div className="flex items-center space-x-4">
+                    <div className="flex-1">
+                      <div className="flex items-center justify-between mb-2">
+                        <span className="text-sm font-medium">Subiendo archivos...</span>
+                        <span className="text-sm text-gray-600">{uploadProgress}%</span>
+                      </div>
+                      <Progress value={uploadProgress} className="h-2" />
+                    </div>
+                  </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {/* File List */}
+            <div className="space-y-4">
+              {files.map(file => (
+                <FilePreview key={file.id} file={file} />
+              ))}
+            </div>
+          </div>
+        )}
+
+        {/* Categories Info */}
+        <Card>
+          <CardContent className="p-6">
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">Categorías Disponibles</h3>
+            <div className="flex flex-wrap gap-2">
+              {mockCategories.map(category => (
+                <Badge
+                  key={category.id}
+                  variant="secondary"
+                  className="text-sm px-3 py-1"
+                  style={{ backgroundColor: `${category.color}20`, color: category.color }}
+                >
+                  {category.name} ({category.count})
+                </Badge>
+              ))}
+            </div>
+          </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+};
+
+export default UploadPage;
