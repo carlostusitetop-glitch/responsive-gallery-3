@@ -6,6 +6,7 @@ import { Input } from '../components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
 import { Search, Filter, Grid, List, Heart, Download, Share2, Calendar } from 'lucide-react';
 import { mockPhotos, mockCategories } from '../mockData';
+import { useLanguage } from '../contexts/LanguageContext';
 
 const GalleryPage = () => {
   const [photos] = useState(mockPhotos);
