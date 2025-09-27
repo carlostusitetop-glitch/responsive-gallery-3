@@ -156,13 +156,13 @@ const GalleryPage = () => {
             <div>
               <Select value={selectedCategory} onValueChange={setSelectedCategory}>
                 <SelectTrigger>
-                  <SelectValue placeholder="Categoría" />
+                  <SelectValue placeholder={t('category')} />
                 </SelectTrigger>
                 <SelectContent>
-                  <SelectItem value="all">Todas las categorías</SelectItem>
+                  <SelectItem value="all">{t('allCategories')}</SelectItem>
                   {mockCategories.map(category => (
-                    <SelectItem key={category.id} value={category.name}>
-                      {category.name} ({category.count})
+                    <SelectItem key={category.id} value={category.key}>
+                      {t(category.key)} ({category.count})
                     </SelectItem>
                   ))}
                 </SelectContent>
