@@ -4,17 +4,42 @@ import { Button } from '../components/ui/button';
 import { Input } from '../components/ui/input';
 import { Badge } from '../components/ui/badge';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
-import { Textarea } from '../components/ui/textarea';
+import { Alert, AlertDescription } from '../components/ui/alert';
 import { Progress } from '../components/ui/progress';
-import { Upload, X, Image, Check, AlertCircle, Plus } from 'lucide-react';
+import { Upload, X, Image, Check, AlertCircle, Plus, Lock } from 'lucide-react';
 import { mockCategories } from '../mockData';
+import { useLanguage } from '../contexts/LanguageContext';
+import { useAuth } from '../contexts/AuthContext';
 
 const UploadPage = () => {
+  const { t } = useLanguage();
+  const { canUpload } = useAuth();
   const [dragOver, setDragOver] = useState(false);
   const [files, setFiles] = useState([]);
   const [uploading, setUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
   const fileInputRef = useRef(null);
+
+  // Si no puede subir archivos, mostrar mensaje
+  if (!canUpload()) {
+    return (
+      <div className="min-h-screen bg-gray-50 py-8">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center py-20">
+            <Lock className="h-16 w-16 text-gray-400 mx-auto mb-4" />
+            <h1 className="text-3xl font-bold text-gray-900 mb-4">{t('adminOnly')}</h1>
+            <p className="text-gray-600 mb-8">{t('loginRequired')}</p>
+            <Alert className="max-w-md mx-auto">
+              <AlertCircle className="h-4 w-4" />
+              <AlertDescription>
+                Esta página es solo para administradores. Los usuarios regulares pueden explorar y ver fotos en la galería.
+              </AlertDescription>
+            </Alert>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   const handleDragOver = (e) => {
     e.preventDefault();
@@ -47,6 +72,7 @@ const UploadPage = () => {
       size: file.size,
       preview: URL.createObjectURL(file),
       category: '',
+      subcategory: '',
       title: file.name.replace(/\.[^/.]+$/, ''),
       tags: '',
       status: 'pending'
@@ -59,9 +85,17 @@ const UploadPage = () => {
   };
 
   const updateFileData = (id, field, value) => {
-    setFiles(files.map(file => 
-      file.id === id ? { ...file, [field]: value } : file
-    ));
+    setFiles(files.map(file => {
+      if (file.id === id) {
+        const updatedFile = { ...file, [field]: value };
+        // Si cambia la categoría, resetear subcategoría
+        if (field === 'category') {
+          updatedFile.subcategory = '';
+        }
+        return updatedFile;
+      }
+      return file;
+    }));
   };
 
   const simulateUpload = () => {
@@ -103,6 +137,11 @@ const UploadPage = () => {
     return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
   };
 
+  const getSubcategories = (categoryKey) => {
+    const category = mockCategories.find(cat => cat.key === categoryKey);
+    return category ? category.subcategories : [];
+  };
+
   const FilePreview = ({ file }) => (
     <Card className="mb-4">
       <CardContent className="p-4">
@@ -136,15 +175,15 @@ const UploadPage = () => {
               </Button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
               <div>
                 <label className="block text-xs font-medium text-gray-700 mb-1">
-                  Título
+                  {t('title')}
                 </label>
                 <Input
                   value={file.title}
                   onChange={(e) => updateFileData(file.id, 'title', e.target.value)}
-                  placeholder="Título de la foto"
+                  placeholder={t('titlePlaceholder')}
                   disabled={uploading}
                   className="text-sm"
                 />
@@ -152,7 +191,7 @@ const UploadPage = () => {
               
               <div>
                 <label className="block text-xs font-medium text-gray-700 mb-1">
-                  Categoría *
+                  {t('category')} *
                 </label>
                 <Select
                   value={file.category}
@@ -160,12 +199,12 @@ const UploadPage = () => {
                   disabled={uploading}
                 >
                   <SelectTrigger className="text-sm">
-                    <SelectValue placeholder="Seleccionar" />
+                    <SelectValue placeholder={t('selectCategory')} />
                   </SelectTrigger>
                   <SelectContent>
                     {mockCategories.map(category => (
-                      <SelectItem key={category.id} value={category.name}>
-                        {category.name}
+                      <SelectItem key={category.id} value={category.key}>
+                        {t(category.key)}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -174,12 +213,34 @@ const UploadPage = () => {
               
               <div>
                 <label className="block text-xs font-medium text-gray-700 mb-1">
-                  Etiquetas
+                  {t('subcategory')}
+                </label>
+                <Select
+                  value={file.subcategory}
+                  onValueChange={(value) => updateFileData(file.id, 'subcategory', value)}
+                  disabled={uploading || !file.category}
+                >
+                  <SelectTrigger className="text-sm">
+                    <SelectValue placeholder={t('selectSubcategory')} />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {getSubcategories(file.category).map(subcat => (
+                      <SelectItem key={subcat} value={subcat}>
+                        {subcat}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              
+              <div>
+                <label className="block text-xs font-medium text-gray-700 mb-1">
+                  {t('tags')}
                 </label>
                 <Input
                   value={file.tags}
                   onChange={(e) => updateFileData(file.id, 'tags', e.target.value)}
-                  placeholder="Ej: nuevo, rojo, 2024"
+                  placeholder={t('tagsPlaceholder')}
                   disabled={uploading}
                   className="text-sm"
                 />
@@ -196,8 +257,8 @@ const UploadPage = () => {
       <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Subir Fotos</h1>
-          <p className="text-gray-600">Arrastra y suelta tus fotos o selecciona archivos desde tu dispositivo</p>
+          <h1 className="text-3xl font-bold text-gray-900 mb-2">{t('uploadTitle')}</h1>
+          <p className="text-gray-600">{t('uploadSubtitle')}</p>
         </div>
 
         {/* Upload Area */}
@@ -224,21 +285,21 @@ const UploadPage = () => {
               
               <Upload className="h-12 w-12 text-gray-400 mx-auto mb-4" />
               <h3 className="text-lg font-semibold text-gray-900 mb-2">
-                Arrastra tus fotos aquí
+                {t('dragPhotosHere')}
               </h3>
               <p className="text-gray-600 mb-4">
-                o haz clic para seleccionar archivos desde tu dispositivo
+                {t('selectFiles')}
               </p>
               <Button
                 onClick={() => fileInputRef.current?.click()}
                 disabled={uploading}
               >
                 <Plus className="mr-2 h-4 w-4" />
-                Seleccionar Archivos
+                {t('selectFilesBtn')}
               </Button>
               
               <div className="mt-4 text-sm text-gray-500">
-                Formatos soportados: JPG, PNG, GIF, WebP (Máx. 10MB por archivo)
+                {t('supportedFormats')}
               </div>
             </div>
           </CardContent>
@@ -249,7 +310,7 @@ const UploadPage = () => {
           <div className="mb-8">
             <div className="flex items-center justify-between mb-6">
               <h2 className="text-xl font-semibold text-gray-900">
-                Archivos Seleccionados ({files.length})
+                {t('filesSelected')} ({files.length})
               </h2>
               <div className="flex space-x-2">
                 <Button
@@ -257,14 +318,14 @@ const UploadPage = () => {
                   onClick={() => setFiles([])}
                   disabled={uploading}
                 >
-                  Limpiar Todo
+                  {t('clearAll')}
                 </Button>
                 <Button
                   onClick={handleUpload}
                   disabled={uploading || files.length === 0}
                   className="bg-blue-600 hover:bg-blue-700"
                 >
-                  {uploading ? 'Subiendo...' : 'Subir Fotos'}
+                  {uploading ? t('uploading') : t('uploadFiles')}
                 </Button>
               </div>
             </div>
@@ -276,7 +337,7 @@ const UploadPage = () => {
                   <div className="flex items-center space-x-4">
                     <div className="flex-1">
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-sm font-medium">Subiendo archivos...</span>
+                        <span className="text-sm font-medium">{t('uploadingFiles')}</span>
                         <span className="text-sm text-gray-600">{uploadProgress}%</span>
                       </div>
                       <Progress value={uploadProgress} className="h-2" />
@@ -298,7 +359,7 @@ const UploadPage = () => {
         {/* Categories Info */}
         <Card>
           <CardContent className="p-6">
-            <h3 className="text-lg font-semibold text-gray-900 mb-4">Categorías Disponibles</h3>
+            <h3 className="text-lg font-semibold text-gray-900 mb-4">{t('availableCategories')}</h3>
             <div className="flex flex-wrap gap-2">
               {mockCategories.map(category => (
                 <Badge
@@ -307,7 +368,7 @@ const UploadPage = () => {
                   className="text-sm px-3 py-1"
                   style={{ backgroundColor: `${category.color}20`, color: category.color }}
                 >
-                  {category.name} ({category.count})
+                  {t(category.key)} ({category.count})
                 </Badge>
               ))}
             </div>

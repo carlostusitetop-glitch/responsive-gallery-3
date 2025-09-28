@@ -1,12 +1,14 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Card, CardContent } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Badge } from '../components/ui/badge';
 import { Input } from '../components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../components/ui/select';
-import { Search, Filter, Grid, List, Heart, Download, Share2, Calendar } from 'lucide-react';
+import { Search, Filter, Grid, List, Heart, Download, Share2, Calendar, FolderOpen, Image } from 'lucide-react';
 import { mockPhotos, mockCategories } from '../mockData';
 import { useLanguage } from '../contexts/LanguageContext';
+import PhotoModal from '../components/PhotoModal';
 
 const GalleryPage = () => {
   const { t } = useLanguage();
@@ -15,6 +17,8 @@ const GalleryPage = () => {
   const [selectedCategory, setSelectedCategory] = useState('all');
   const [viewMode, setViewMode] = useState('grid');
   const [likedPhotos, setLikedPhotos] = useState(new Set());
+  const [selectedPhoto, setSelectedPhoto] = useState(null);
+  const [isPhotoModalOpen, setIsPhotoModalOpen] = useState(false);
 
   const filteredPhotos = photos.filter(photo => {
     const matchesSearch = photo.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -33,9 +37,66 @@ const GalleryPage = () => {
     setLikedPhotos(newLiked);
   };
 
+  const openPhotoModal = (photo) => {
+    setSelectedPhoto(photo);
+    setIsPhotoModalOpen(true);
+  };
+
+  const CategoryCard = ({ category }) => {
+    const categoryPhotos = photos.filter(photo => photo.category === category.key);
+    return (
+      <Link to={`/category/${category.key}`}>
+        <Card className="group overflow-hidden hover:shadow-xl transition-all duration-300 border-0 shadow-md cursor-pointer">
+          <div className="relative overflow-hidden">
+            {categoryPhotos.length > 0 ? (
+              <img
+                src={categoryPhotos[0].url}
+                alt={t(category.key)}
+                className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105"
+              />
+            ) : (
+              <div className="w-full h-48 bg-gray-200 flex items-center justify-center">
+                <FolderOpen className="h-12 w-12 text-gray-400" />
+              </div>
+            )}
+            <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-opacity duration-300 flex items-center justify-center">
+              <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                <Button size="sm" className="bg-white text-gray-900 hover:bg-gray-100">
+                  <FolderOpen className="mr-2 h-4 w-4" />
+                  Explorar
+                </Button>
+              </div>
+            </div>
+          </div>
+          <CardContent className="p-4">
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="font-semibold text-gray-900 flex items-center">
+                <div 
+                  className="w-3 h-3 rounded mr-2" 
+                  style={{ backgroundColor: category.color }}
+                />
+                {t(category.key)}
+              </h3>
+              <Badge variant="secondary" className="text-xs">
+                <Image className="mr-1 h-3 w-3" />
+                {categoryPhotos.length}
+              </Badge>
+            </div>
+            {category.subcategories.length > 0 && (
+              <div className="text-xs text-gray-500">
+                {category.subcategories.slice(0, 3).join(', ')}
+                {category.subcategories.length > 3 && '...'}
+              </div>
+            )}
+          </CardContent>
+        </Card>
+      </Link>
+    );
+  };
+
   const PhotoCard = ({ photo }) => (
-    <Card className="group overflow-hidden hover:shadow-xl transition-all duration-300 border-0 shadow-md">
-      <div className="relative overflow-hidden">
+    <Card className="group overflow-hidden hover:shadow-xl transition-all duration-300 border-0 shadow-md cursor-pointer">
+      <div className="relative overflow-hidden" onClick={() => openPhotoModal(photo)}>
         <img
           src={photo.url}
           alt={photo.title}
@@ -46,7 +107,10 @@ const GalleryPage = () => {
             <Button
               size="icon"
               variant="secondary"
-              onClick={() => toggleLike(photo.id)}
+              onClick={(e) => {
+                e.stopPropagation();
+                toggleLike(photo.id);
+              }}
               className="bg-white/90 hover:bg-white"
             >
               <Heart className={`h-4 w-4 ${likedPhotos.has(photo.id) ? 'text-red-500 fill-current' : 'text-gray-600'}`} />
@@ -82,54 +146,6 @@ const GalleryPage = () => {
     </Card>
   );
 
-  const PhotoListItem = ({ photo }) => (
-    <Card className="mb-4 hover:shadow-lg transition-shadow">
-      <CardContent className="p-4">
-        <div className="flex items-center space-x-4">
-          <img
-            src={photo.url}
-            alt={photo.title}
-            className="w-20 h-20 object-cover rounded-lg"
-          />
-          <div className="flex-1">
-            <h3 className="font-semibold text-gray-900 mb-1">{photo.title}</h3>
-            <div className="flex items-center space-x-4 mb-2">
-              <Badge variant="secondary" className="bg-blue-50 text-blue-700">
-                {t(photo.category)}
-              </Badge>
-              <div className="flex items-center text-sm text-gray-500">
-                <Calendar className="h-3 w-3 mr-1" />
-                {new Date(photo.dateUploaded).toLocaleDateString()}
-              </div>
-            </div>
-            <div className="flex flex-wrap gap-1">
-              {photo.tags.map((tag, index) => (
-                <span key={index} className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">
-                  #{tag}
-                </span>
-              ))}
-            </div>
-          </div>
-          <div className="flex space-x-2">
-            <Button
-              size="icon"
-              variant="ghost"
-              onClick={() => toggleLike(photo.id)}
-            >
-              <Heart className={`h-4 w-4 ${likedPhotos.has(photo.id) ? 'text-red-500 fill-current' : 'text-gray-600'}`} />
-            </Button>
-            <Button size="icon" variant="ghost">
-              <Download className="h-4 w-4 text-gray-600" />
-            </Button>
-            <Button size="icon" variant="ghost">
-              <Share2 className="h-4 w-4 text-gray-600" />
-            </Button>
-          </div>
-        </div>
-      </CardContent>
-    </Card>
-  );
-
   return (
     <div className="min-h-screen bg-gray-50 py-8">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -137,6 +153,16 @@ const GalleryPage = () => {
         <div className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">{t('photoGallery')}</h1>
           <p className="text-gray-600">{t('exploreCollection')}</p>
+        </div>
+
+        {/* Categories Overview */}
+        <div className="mb-8">
+          <h2 className="text-xl font-semibold text-gray-900 mb-4">Explorar por Marca</h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-8">
+            {mockCategories.map(category => (
+              <CategoryCard key={category.id} category={category} />
+            ))}
+          </div>
         </div>
 
         {/* Filters and Search */}
@@ -201,19 +227,22 @@ const GalleryPage = () => {
             <h3 className="text-lg font-semibold text-gray-900 mb-2">{t('noPhotosFound')}</h3>
             <p className="text-gray-600">{t('adjustFilters')}</p>
           </div>
-        ) : viewMode === 'grid' ? (
+        ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
             {filteredPhotos.map(photo => (
               <PhotoCard key={photo.id} photo={photo} />
             ))}
           </div>
-        ) : (
-          <div className="space-y-4">
-            {filteredPhotos.map(photo => (
-              <PhotoListItem key={photo.id} photo={photo} />
-            ))}
-          </div>
         )}
+
+        {/* Photo Modal */}
+        <PhotoModal
+          photo={selectedPhoto}
+          isOpen={isPhotoModalOpen}
+          onClose={() => setIsPhotoModalOpen(false)}
+          onLike={toggleLike}
+          isLiked={selectedPhoto ? likedPhotos.has(selectedPhoto.id) : false}
+        />
       </div>
     </div>
   );
