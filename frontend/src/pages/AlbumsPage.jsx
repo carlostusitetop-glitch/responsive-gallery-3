@@ -40,6 +40,11 @@ const AlbumsPage = () => {
   };
 
   const deleteAlbum = (albumId) => {
+    // Solo administradores pueden eliminar álbumes
+    if (!canUpload()) {
+      alert('Solo los administradores pueden eliminar álbumes');
+      return;
+    }
     setAlbums(albums.filter(album => album.id !== albumId));
   };
 
