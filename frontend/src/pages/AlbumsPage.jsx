@@ -11,6 +11,8 @@ import { useLanguage } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
 
 const AlbumsPage = () => {
+  const { t } = useLanguage();
+  const { canUpload, isAuthenticated } = useAuth();
   const [albums, setAlbums] = useState(mockAlbums);
   const [searchTerm, setSearchTerm] = useState('');
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
