@@ -164,12 +164,22 @@ const AlbumsPage = () => {
           )}
         </div>
 
+        {/* Security Notice for Non-Admin Users */}
+        {!canUpload() && isAuthenticated && (
+          <Alert className="mb-6">
+            <Shield className="h-4 w-4" />
+            <AlertDescription>
+              Estás viendo los álbumes en modo de solo lectura. Solo los administradores pueden crear y gestionar álbumes.
+            </AlertDescription>
+          </Alert>
+        )}
+
         {/* Search */}
         <div className="bg-white p-6 rounded-lg shadow-md mb-8">
           <div className="relative max-w-md">
             <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
             <Input
-              placeholder="Buscar álbumes..."
+              placeholder={t('searchAlbums')}
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
               className="pl-10"
