@@ -106,16 +106,17 @@ const AlbumsPage = () => {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">Mis Álbumes</h1>
-            <p className="text-gray-600">Organiza tus fotos en colecciones temáticas</p>
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">{t('myAlbums')}</h1>
+            <p className="text-gray-600">{t('organizePhotos')}</p>
           </div>
-          <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
-            <DialogTrigger asChild>
-              <Button className="mt-4 sm:mt-0 bg-blue-600 hover:bg-blue-700">
-                <Plus className="mr-2 h-4 w-4" />
-                Crear Álbum
-              </Button>
-            </DialogTrigger>
+          {canUpload() && (
+            <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
+              <DialogTrigger asChild>
+                <Button className="mt-4 sm:mt-0 bg-blue-600 hover:bg-blue-700">
+                  <Plus className="mr-2 h-4 w-4" />
+                  {t('createAlbum')}
+                </Button>
+              </DialogTrigger>
             <DialogContent className="sm:max-w-md">
               <DialogHeader>
                 <DialogTitle>Crear Nuevo Álbum</DialogTitle>
