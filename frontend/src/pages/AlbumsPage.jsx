@@ -119,25 +119,25 @@ const AlbumsPage = () => {
               </DialogTrigger>
             <DialogContent className="sm:max-w-md">
               <DialogHeader>
-                <DialogTitle>Crear Nuevo Álbum</DialogTitle>
+                <DialogTitle>{t('createNewAlbum')}</DialogTitle>
               </DialogHeader>
               <div className="space-y-4">
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Nombre del álbum
+                    {t('albumName')}
                   </label>
                   <Input
-                    placeholder="Ej: Flota de invierno 2024"
+                    placeholder={t('albumNamePlaceholder')}
                     value={newAlbum.name}
                     onChange={(e) => setNewAlbum({ ...newAlbum, name: e.target.value })}
                   />
                 </div>
                 <div>
                   <label className="block text-sm font-medium text-gray-700 mb-1">
-                    Descripción (opcional)
+                    {t('description')}
                   </label>
                   <Input
-                    placeholder="Describe el contenido del álbum"
+                    placeholder={t('descriptionPlaceholder')}
                     value={newAlbum.description}
                     onChange={(e) => setNewAlbum({ ...newAlbum, description: e.target.value })}
                   />
@@ -148,19 +148,20 @@ const AlbumsPage = () => {
                     disabled={!newAlbum.name.trim()}
                     className="flex-1"
                   >
-                    Crear Álbum
+                    {t('createAlbum')}
                   </Button>
                   <Button 
                     variant="outline" 
                     onClick={() => setIsCreateDialogOpen(false)}
                     className="flex-1"
                   >
-                    Cancelar
+                    {t('cancel')}
                   </Button>
                 </div>
               </div>
             </DialogContent>
-          </Dialog>
+            </Dialog>
+          )}
         </div>
 
         {/* Search */}
