@@ -33,12 +33,7 @@ const HomePage = () => {
     }
   ];
 
-  const stats = [
-    { label: t('photosUploaded'), value: '10,000+' },
-    { label: t('activeUsers'), value: '500+' },
-    { label: t('categories'), value: '8+' },
-    { label: t('albumsCreated'), value: '1,200+' }
-  ];
+  // Stats removed per user request
 
   return (
     <div className="min-h-screen">
