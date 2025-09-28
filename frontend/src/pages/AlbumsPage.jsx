@@ -3,9 +3,12 @@ import { Card, CardContent } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Badge } from '../components/ui/badge';
 import { Input } from '../components/ui/input';
+import { Alert, AlertDescription } from '../components/ui/alert';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '../components/ui/dialog';
-import { Plus, Search, Calendar, Image, Edit, Trash2, FolderOpen } from 'lucide-react';
+import { Plus, Search, Calendar, Image, Edit, Trash2, FolderOpen, Lock, Shield } from 'lucide-react';
 import { mockAlbums } from '../mockData';
+import { useLanguage } from '../contexts/LanguageContext';
+import { useAuth } from '../contexts/AuthContext';
 
 const AlbumsPage = () => {
   const [albums, setAlbums] = useState(mockAlbums);
