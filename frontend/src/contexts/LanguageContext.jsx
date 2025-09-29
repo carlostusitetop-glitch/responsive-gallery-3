@@ -124,7 +124,6 @@ const translations = {
     // Navigation
     home: 'Início',
     gallery: 'Galeria',
-    albums: 'Álbuns',
     upload: 'Enviar Fotos',
     admin: 'Admin',
     logout: 'Sair',
