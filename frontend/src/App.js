@@ -24,7 +24,6 @@ function App() {
                 <Route path="/" element={<HomePage />} />
                 <Route path="/gallery" element={<GalleryPage />} />
                 <Route path="/category/:categoryKey" element={<CategoryDetailPage />} />
-                <Route path="/albums" element={<AlbumsPage />} />
                 <Route path="/upload" element={<UploadPage />} />
               </Routes>
             </main>
