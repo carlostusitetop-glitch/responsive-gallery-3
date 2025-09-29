@@ -30,8 +30,8 @@ const translations = {
     easyUploadDesc: 'Sube múltiples fotos de una vez con nuestra interfaz intuitiva',
     smartOrganization: 'Organización Smart',
     smartOrganizationDesc: 'Organiza tus fotos por categorías automáticamente',
-    customAlbums: 'Álbumes Personalizados',
-    customAlbumsDesc: 'Crea álbumes temáticos para diferentes marcas de camiones',
+    customAlbums: 'Organización Avanzada',
+    customAlbumsDesc: 'Organiza tus fotos por marcas y categorías específicas',
     secureStorage: 'Almacenamiento Seguro',
     secureStorageDesc: 'Tus fotos están protegidas con tecnología de última generación',
     
