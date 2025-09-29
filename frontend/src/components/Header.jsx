@@ -19,7 +19,6 @@ const Header = () => {
   const navigation = [
     { name: t('home'), href: '/', icon: Home },
     { name: t('gallery'), href: '/gallery', icon: Grid3X3 },
-    { name: t('albums'), href: '/albums', icon: Album },
     ...(canUpload() ? [{ name: t('upload'), href: '/upload', icon: Upload }] : []),
   ];
 
