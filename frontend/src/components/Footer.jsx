@@ -27,16 +27,6 @@ const Footer = () => {
                   Galería
                 </a>
               </li>
-              <li>
-                <a href="/albums" className="hover:text-blue-400 transition-colors">
-                  Álbumes
-                </a>
-              </li>
-              <li>
-                <a href="/upload" className="hover:text-blue-400 transition-colors">
-                  Subir Fotos
-                </a>
-              </li>
             </ul>
           </div>
 
