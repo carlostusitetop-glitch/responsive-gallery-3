@@ -9,7 +9,6 @@ import Footer from "./components/Footer";
 import HomePage from "./pages/HomePage";
 import GalleryPage from "./pages/GalleryPage";
 import CategoryDetailPage from "./pages/CategoryDetailPage";
-import AlbumsPage from "./pages/AlbumsPage";
 import UploadPage from "./pages/UploadPage";
 
 function App() {
