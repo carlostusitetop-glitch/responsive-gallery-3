@@ -12,24 +12,34 @@ const PhotoModal = ({ photo, isOpen, onClose, onLike, isLiked }) => {
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-4xl max-h-[90vh] overflow-hidden p-0">
+      <DialogContent className="max-w-6xl max-h-[95vh] overflow-hidden p-0">
         <div className="relative">
           {/* Close button */}
           <Button
             variant="ghost"
             size="icon"
-            className="absolute top-4 right-4 z-10 bg-black/50 text-white hover:bg-black/70"
+            className="absolute top-4 right-4 z-20 bg-black/70 text-white hover:bg-black/90 rounded-full"
             onClick={onClose}
           >
-            <X className="h-4 w-4" />
+            <X className="h-5 w-5" />
           </Button>
 
           {/* Photo */}
-          <div className="relative">
+          <div className="relative bg-black flex items-center justify-center">
             <img
               src={photo.url}
               alt={photo.title}
-              className="w-full max-h-[60vh] object-contain bg-gray-100"
+              className="w-full max-h-[70vh] object-contain cursor-zoom-in"
+              onClick={(e) => {
+                // Permitir zoom al hacer clic en la imagen
+                if (e.target.style.transform === 'scale(2)') {
+                  e.target.style.transform = 'scale(1)';
+                  e.target.style.cursor = 'zoom-in';
+                } else {
+                  e.target.style.transform = 'scale(2)';
+                  e.target.style.cursor = 'zoom-out';
+                }
+              }}
             />
             
             {/* Action buttons overlay */}
