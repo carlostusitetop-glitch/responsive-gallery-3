@@ -43,24 +43,31 @@ const PhotoModal = ({ photo, isOpen, onClose, onLike, isLiked }) => {
             />
             
             {/* Action buttons overlay */}
-            <div className="absolute bottom-4 left-4 flex space-x-2">
+            <div className="absolute bottom-4 left-4 flex space-x-2 z-10">
               <Button
                 size="sm"
                 variant="secondary"
                 onClick={() => onLike(photo.id)}
-                className="bg-white/90 hover:bg-white"
+                className="bg-white/95 hover:bg-white shadow-lg"
               >
                 <Heart className={`h-4 w-4 mr-1 ${isLiked ? 'text-red-500 fill-current' : 'text-gray-600'}`} />
-                {isLiked ? 'Liked' : 'Like'}
+                {isLiked ? 'Me gusta' : 'Like'}
               </Button>
-              <Button size="sm" variant="secondary" className="bg-white/90 hover:bg-white">
+              <Button size="sm" variant="secondary" className="bg-white/95 hover:bg-white shadow-lg">
                 <Download className="h-4 w-4 mr-1 text-gray-600" />
-                Download
+                Descargar
               </Button>
-              <Button size="sm" variant="secondary" className="bg-white/90 hover:bg-white">
+              <Button size="sm" variant="secondary" className="bg-white/95 hover:bg-white shadow-lg">
                 <Share2 className="h-4 w-4 mr-1 text-gray-600" />
-                Share
+                Compartir
               </Button>
+            </div>
+
+            {/* Zoom hint */}
+            <div className="absolute top-4 left-4 z-10">
+              <div className="bg-black/70 text-white text-xs px-2 py-1 rounded">
+                Haz clic para hacer zoom
+              </div>
             </div>
           </div>
 
