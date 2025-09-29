@@ -142,7 +142,7 @@ const translations = {
     photosUploaded: 'Fotos Enviadas',
     activeUsers: 'Usuários Ativos',
     categories: 'Categorias',
-    albumsCreated: 'Álbuns Criados',
+    // albumsCreated removed
     
     // Features
     easyUpload: 'Upload Fácil',
