@@ -96,7 +96,11 @@ const GalleryPage = () => {
 
   const PhotoCard = ({ photo }) => (
     <Card className="group overflow-hidden hover:shadow-xl transition-all duration-300 border-0 shadow-md cursor-pointer">
-      <div className="relative overflow-hidden" onClick={() => openPhotoModal(photo)}>
+      <div 
+        className="relative overflow-hidden" 
+        onClick={() => openPhotoModal(photo)}
+        style={{ cursor: 'pointer' }}
+      >
         <img
           src={photo.url}
           alt={photo.title}
