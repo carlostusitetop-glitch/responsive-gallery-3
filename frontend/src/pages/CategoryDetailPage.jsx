@@ -90,22 +90,28 @@ const CategoryDetailPage = () => {
           </div>
         </div>
       </div>
-      <CardContent className="p-4">
-        <h3 className="font-semibold text-gray-900 mb-2">{photo.title}</h3>
-        <div className="flex items-center justify-between mb-2">
+      <CardContent className="p-5 bg-gradient-to-br from-white to-gray-50/50">
+        <h3 className="font-bold text-gray-900 mb-3 text-lg leading-tight">{photo.title}</h3>
+        <div className="flex items-center justify-between mb-3">
           {photo.subcategory && (
-            <Badge variant="outline" className="text-xs">
+            <Badge 
+              variant="outline" 
+              className="bg-gradient-to-r from-purple-50 to-purple-100 text-purple-700 border-purple-200 font-semibold px-3 py-1"
+            >
               {photo.subcategory}
             </Badge>
           )}
-          <div className="flex items-center text-sm text-gray-500">
-            <Calendar className="h-3 w-3 mr-1" />
+          <div className="flex items-center text-sm text-gray-500 font-medium">
+            <Calendar className="h-4 w-4 mr-1" />
             {new Date(photo.dateUploaded).toLocaleDateString()}
           </div>
         </div>
-        <div className="flex flex-wrap gap-1">
+        <div className="flex flex-wrap gap-2">
           {photo.tags.slice(0, 3).map((tag, index) => (
-            <span key={index} className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">
+            <span 
+              key={index} 
+              className="text-xs bg-gradient-to-r from-gray-100 to-gray-50 text-gray-700 px-3 py-1.5 rounded-full font-medium border border-gray-200 hover:border-gray-300 transition-colors"
+            >
               #{tag}
             </span>
           ))}
