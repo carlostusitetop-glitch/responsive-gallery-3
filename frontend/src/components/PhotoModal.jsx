@@ -1,14 +1,47 @@
-import React from 'react';
+import React, { useEffect, useCallback } from 'react';
 import { Dialog, DialogContent } from './ui/dialog';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
-import { X, Download, Share2, Heart, Calendar, Tag, Camera } from 'lucide-react';
+import { X, Download, Share2, Heart, Calendar, Tag, Camera, ChevronLeft, ChevronRight } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 
-const PhotoModal = ({ photo, isOpen, onClose, onLike, isLiked }) => {
+const PhotoModal = ({ 
+  photo, 
+  isOpen, 
+  onClose, 
+  onLike, 
+  isLiked, 
+  photos = [], 
+  currentIndex = 0, 
+  onNavigate 
+}) => {
   const { t } = useLanguage();
 
+  // Navegación con teclado
+  const handleKeyPress = useCallback((event) => {
+    if (!isOpen || !onNavigate) return;
+    
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      onNavigate('prev');
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      onNavigate('next');
+    } else if (event.key === 'Escape') {
+      event.preventDefault();
+      onClose();
+    }
+  }, [isOpen, onNavigate, onClose]);
+
+  useEffect(() => {
+    document.addEventListener('keydown', handleKeyPress);
+    return () => document.removeEventListener('keydown', handleKeyPress);
+  }, [handleKeyPress]);
+
   if (!photo) return null;
+
+  const hasPrevious = photos.length > 1 && currentIndex > 0;
+  const hasNext = photos.length > 1 && currentIndex < photos.length - 1;
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
