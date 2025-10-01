@@ -46,7 +46,7 @@ const CategoryDetailPage = () => {
   };
 
   const PhotoCard = ({ photo }) => (
-    <Card className="group overflow-hidden hover:shadow-xl transition-all duration-300 border-0 shadow-md cursor-pointer">
+    <Card className="group overflow-hidden hover:shadow-2xl transition-all duration-500 border-0 shadow-lg cursor-pointer transform hover:scale-[1.03] hover:-translate-y-1 bg-white">
       <div 
         className="relative overflow-hidden" 
         onClick={() => openPhotoModal(photo)}
@@ -55,7 +55,7 @@ const CategoryDetailPage = () => {
         <img
           src={photo.url}
           alt={photo.title}
-          className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-105"
+          className="w-full h-72 object-cover transition-transform duration-700 group-hover:scale-110 brightness-100 group-hover:brightness-110"
         />
         <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-opacity duration-300 flex items-center justify-center">
           <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex space-x-2">
