@@ -46,46 +46,60 @@ const GalleryPage = () => {
     const categoryPhotos = photos.filter(photo => photo.category === category.key);
     return (
       <Link to={`/category/${category.key}`}>
-        <Card className="group overflow-hidden hover:shadow-xl transition-all duration-300 border-0 shadow-md cursor-pointer">
+        <Card className="group overflow-hidden hover:shadow-2xl transition-all duration-500 border-0 shadow-lg cursor-pointer transform hover:scale-[1.02] hover:-translate-y-2">
           <div className="relative overflow-hidden">
             {categoryPhotos.length > 0 ? (
-              <img
-                src={categoryPhotos[0].url}
-                alt={t(category.key)}
-                className="w-full h-48 object-cover transition-transform duration-300 group-hover:scale-105"
-              />
+              <div className="relative">
+                <img
+                  src={categoryPhotos[0].url}
+                  alt={t(category.key)}
+                  className="w-full h-56 object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+                {/* Gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-70"></div>
+              </div>
             ) : (
-              <div className="w-full h-48 bg-gray-200 flex items-center justify-center">
+              <div className="w-full h-56 bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center">
                 <FolderOpen className="h-12 w-12 text-gray-400" />
               </div>
             )}
-            <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-opacity duration-300 flex items-center justify-center">
-              <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                <Button size="sm" className="bg-white text-gray-900 hover:bg-gray-100">
+            
+            {/* Hover overlay with modern effects */}
+            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500 flex items-center justify-center">
+              <div className="text-center transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
+                <Button size="sm" className="bg-white/95 text-gray-900 hover:bg-white shadow-xl backdrop-blur-sm transform hover:scale-105 transition-all duration-300">
                   <FolderOpen className="mr-2 h-4 w-4" />
                   Explorar
                 </Button>
               </div>
             </div>
+
+            {/* Category color indicator */}
+            <div 
+              className="absolute top-4 left-4 w-4 h-4 rounded-full shadow-lg ring-2 ring-white/50"
+              style={{ backgroundColor: category.color }}
+            />
           </div>
-          <CardContent className="p-4">
-            <div className="flex items-center justify-between mb-2">
-              <h3 className="font-semibold text-gray-900 flex items-center">
-                <div 
-                  className="w-3 h-3 rounded mr-2" 
-                  style={{ backgroundColor: category.color }}
-                />
+          
+          <CardContent className="p-5 bg-gradient-to-r from-white to-gray-50">
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="font-bold text-gray-900 text-lg flex items-center">
                 {t(category.key)}
               </h3>
-              <Badge variant="secondary" className="text-xs">
+              <Badge 
+                variant="secondary" 
+                className="text-xs font-semibold px-3 py-1 bg-gradient-to-r from-blue-100 to-blue-50 text-blue-700 border-blue-200"
+              >
                 <Image className="mr-1 h-3 w-3" />
                 {categoryPhotos.length}
               </Badge>
             </div>
             {category.subcategories.length > 0 && (
-              <div className="text-xs text-gray-500">
-                {category.subcategories.slice(0, 3).join(', ')}
-                {category.subcategories.length > 3 && '...'}
+              <div className="text-sm text-gray-600 font-medium">
+                {category.subcategories.slice(0, 2).join(' • ')}
+                {category.subcategories.length > 2 && (
+                  <span className="text-blue-600"> +{category.subcategories.length - 2} más</span>
+                )}
               </div>
             )}
           </CardContent>
