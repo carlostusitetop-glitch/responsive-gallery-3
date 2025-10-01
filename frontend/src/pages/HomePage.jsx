@@ -37,34 +37,58 @@ const HomePage = () => {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="bg-gradient-to-b from-slate-50 to-white py-20">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <div className="max-w-3xl mx-auto">
-            <Camera className="h-20 w-20 text-blue-600 mx-auto mb-8" />
-            <h1 className="text-4xl md:text-6xl font-bold text-gray-900 mb-6">
+      {/* Hero Section with Cover Image */}
+      <section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden">
+        {/* Background Image */}
+        <div className="absolute inset-0 z-0">
+          <img
+            src="https://images.unsplash.com/photo-1616432043562-3671ea2e5242?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2MzR8MHwxfHNlYXJjaHw0fHx0cnVja3xlbnwwfHx8fDE3NTkyODAwOTN8MA&ixlib=rb-4.1.0&q=85"
+            alt="Truck Gallery Hero"
+            className="w-full h-full object-cover"
+          />
+          {/* Overlay */}
+          <div className="absolute inset-0 bg-black/40"></div>
+          <div className="absolute inset-0 bg-gradient-to-r from-blue-900/30 to-purple-900/20"></div>
+        </div>
+
+        {/* Content */}
+        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <div className="max-w-4xl mx-auto">
+            <div className="mb-8">
+              <Camera className="h-16 w-16 text-white mx-auto mb-6 drop-shadow-lg" />
+            </div>
+            <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 drop-shadow-2xl">
               {t('heroTitle')}
-              <span className="text-blue-600 block">{t('heroSubtitle')}</span>
+              <span className="block bg-gradient-to-r from-blue-400 to-cyan-400 bg-clip-text text-transparent">
+                {t('heroSubtitle')}
+              </span>
             </h1>
-            <p className="text-xl text-gray-600 mb-8 leading-relaxed">
+            <p className="text-xl md:text-2xl text-gray-200 mb-10 leading-relaxed drop-shadow-lg max-w-3xl mx-auto">
               {t('heroDescription')}
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            <div className="flex flex-col sm:flex-row gap-6 justify-center">
               {canUpload() && (
                 <Link to="/upload">
-                  <Button size="lg" className="w-full sm:w-auto bg-blue-600 hover:bg-blue-700">
-                    <Upload className="mr-2 h-5 w-5" />
+                  <Button size="lg" className="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 px-8 py-4 text-lg">
+                    <Upload className="mr-3 h-6 w-6" />
                     {t('uploadPhotos')}
                   </Button>
                 </Link>
               )}
               <Link to="/gallery">
-                <Button size="lg" variant="outline" className="w-full sm:w-auto">
-                  <Grid3X3 className="mr-2 h-5 w-5" />
+                <Button size="lg" variant="outline" className="w-full sm:w-auto border-white/30 text-white hover:bg-white hover:text-gray-900 shadow-xl backdrop-blur-sm bg-white/10 px-8 py-4 text-lg transform hover:scale-105 transition-all duration-300">
+                  <Grid3X3 className="mr-3 h-6 w-6" />
                   {t('viewGallery')}
                 </Button>
               </Link>
             </div>
+          </div>
+        </div>
+
+        {/* Animated scroll indicator */}
+        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+          <div className="w-6 h-10 border-2 border-white/50 rounded-full flex justify-center">
+            <div className="w-1 h-3 bg-white/70 rounded-full mt-2 animate-pulse"></div>
           </div>
         </div>
       </section>
