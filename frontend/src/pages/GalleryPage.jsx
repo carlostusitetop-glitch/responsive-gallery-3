@@ -109,7 +109,7 @@ const GalleryPage = () => {
   };
 
   const PhotoCard = ({ photo }) => (
-    <Card className="group overflow-hidden hover:shadow-xl transition-all duration-300 border-0 shadow-md cursor-pointer">
+    <Card className="group overflow-hidden hover:shadow-2xl transition-all duration-500 border-0 shadow-lg cursor-pointer transform hover:scale-[1.03] hover:-translate-y-1 bg-white">
       <div 
         className="relative overflow-hidden" 
         onClick={() => openPhotoModal(photo)}
@@ -118,10 +118,15 @@ const GalleryPage = () => {
         <img
           src={photo.url}
           alt={photo.title}
-          className="w-full h-64 object-cover transition-transform duration-300 group-hover:scale-105"
+          className="w-full h-72 object-cover transition-transform duration-700 group-hover:scale-110 brightness-100 group-hover:brightness-110"
         />
-        <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition-opacity duration-300 flex items-center justify-center">
-          <div className="opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex space-x-2">
+        
+        {/* Modern gradient overlay */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition-all duration-500"></div>
+        
+        {/* Action buttons with modern design */}
+        <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-all duration-500">
+          <div className="flex space-x-3 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500">
             <Button
               size="icon"
               variant="secondary"
@@ -129,33 +134,47 @@ const GalleryPage = () => {
                 e.stopPropagation();
                 toggleLike(photo.id);
               }}
-              className="bg-white/90 hover:bg-white"
+              className="bg-white/95 hover:bg-white shadow-xl backdrop-blur-sm transform hover:scale-110 transition-all duration-300 rounded-full"
             >
-              <Heart className={`h-4 w-4 ${likedPhotos.has(photo.id) ? 'text-red-500 fill-current' : 'text-gray-600'}`} />
+              <Heart className={`h-5 w-5 ${likedPhotos.has(photo.id) ? 'text-red-500 fill-current' : 'text-gray-600'}`} />
             </Button>
-            <Button size="icon" variant="secondary" className="bg-white/90 hover:bg-white">
-              <Download className="h-4 w-4 text-gray-600" />
+            <Button size="icon" variant="secondary" className="bg-white/95 hover:bg-white shadow-xl backdrop-blur-sm transform hover:scale-110 transition-all duration-300 rounded-full">
+              <Download className="h-5 w-5 text-gray-600" />
             </Button>
-            <Button size="icon" variant="secondary" className="bg-white/90 hover:bg-white">
-              <Share2 className="h-4 w-4 text-gray-600" />
+            <Button size="icon" variant="secondary" className="bg-white/95 hover:bg-white shadow-xl backdrop-blur-sm transform hover:scale-110 transition-all duration-300 rounded-full">
+              <Share2 className="h-5 w-5 text-gray-600" />
             </Button>
+          </div>
+        </div>
+
+        {/* Modern corner indicator */}
+        <div className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+          <div className="bg-white/20 backdrop-blur-sm rounded-full p-2">
+            <div className="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
           </div>
         </div>
       </div>
-      <CardContent className="p-4">
-        <h3 className="font-semibold text-gray-900 mb-2">{photo.title}</h3>
-        <div className="flex items-center justify-between mb-2">
-          <Badge variant="secondary" className="bg-blue-50 text-blue-700">
+      
+      <CardContent className="p-5 bg-gradient-to-br from-white to-gray-50/50">
+        <h3 className="font-bold text-gray-900 mb-3 text-lg leading-tight">{photo.title}</h3>
+        <div className="flex items-center justify-between mb-3">
+          <Badge 
+            variant="secondary" 
+            className="bg-gradient-to-r from-blue-100 to-blue-50 text-blue-800 border-blue-200 font-semibold px-3 py-1"
+          >
             {t(photo.category)}
           </Badge>
-          <div className="flex items-center text-sm text-gray-500">
-            <Calendar className="h-3 w-3 mr-1" />
+          <div className="flex items-center text-sm text-gray-500 font-medium">
+            <Calendar className="h-4 w-4 mr-1" />
             {new Date(photo.dateUploaded).toLocaleDateString()}
           </div>
         </div>
-        <div className="flex flex-wrap gap-1">
+        <div className="flex flex-wrap gap-2">
           {photo.tags.slice(0, 3).map((tag, index) => (
-            <span key={index} className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">
+            <span 
+              key={index} 
+              className="text-xs bg-gradient-to-r from-gray-100 to-gray-50 text-gray-700 px-3 py-1.5 rounded-full font-medium border border-gray-200 hover:border-gray-300 transition-colors"
+            >
               #{tag}
             </span>
           ))}
