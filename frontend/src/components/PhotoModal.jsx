@@ -57,6 +57,36 @@ const PhotoModal = ({
             <X className="h-5 w-5" />
           </Button>
 
+          {/* Navigation arrows */}
+          {hasPrevious && (
+            <Button
+              variant="ghost"
+              size="icon"
+              className="absolute left-4 top-1/2 transform -translate-y-1/2 z-20 bg-black/70 text-white hover:bg-black/90 rounded-full h-12 w-12"
+              onClick={() => onNavigate && onNavigate('prev')}
+            >
+              <ChevronLeft className="h-6 w-6" />
+            </Button>
+          )}
+
+          {hasNext && (
+            <Button
+              variant="ghost"
+              size="icon"
+              className="absolute right-4 top-1/2 transform -translate-y-1/2 z-20 bg-black/70 text-white hover:bg-black/90 rounded-full h-12 w-12"
+              onClick={() => onNavigate && onNavigate('next')}
+            >
+              <ChevronRight className="h-6 w-6" />
+            </Button>
+          )}
+
+          {/* Photo counter */}
+          {photos.length > 1 && (
+            <div className="absolute top-4 left-4 z-20 bg-black/70 text-white px-3 py-1 rounded-full text-sm">
+              {currentIndex + 1} / {photos.length}
+            </div>
+          )}
+
           {/* Photo */}
           <div className="relative bg-black flex items-center justify-center">
             <img
