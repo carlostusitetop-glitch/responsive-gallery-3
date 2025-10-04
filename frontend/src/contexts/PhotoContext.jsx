@@ -22,26 +22,30 @@ export const PhotoProvider = ({ children }) => {
   const [albums, setAlbums] = useState(mockAlbums);
 
   const addPhoto = (photoData, albumId) => {
+    const numericAlbumId = albumId ? parseInt(albumId) : null;
+    
     const newPhoto = {
-      id: Date.now(),
+      id: Date.now() + Math.random(), // Hacer ID más único
       url: photoData.preview || photoData.url,
-      title: photoData.title,
-      category: photoData.category,
-      subcategory: photoData.subcategory,
+      title: photoData.title || 'Foto sin título',
+      category: photoData.category || 'uncategorized',
+      subcategory: photoData.subcategory || '',
       dateUploaded: new Date().toISOString().split('T')[0],
-      tags: photoData.tags.split(',').map(tag => tag.trim()).filter(tag => tag),
-      albumId: albumId || null
+      tags: photoData.tags ? photoData.tags.split(',').map(tag => tag.trim()).filter(tag => tag) : [],
+      albumId: numericAlbumId
     };
 
+    console.log('Añadiendo foto:', newPhoto);
     setPhotos(prev => [newPhoto, ...prev]);
 
     // Si se añade a un álbum, actualizar el contador
-    if (albumId) {
+    if (numericAlbumId) {
       setAlbums(prev => prev.map(album => 
-        album.id === parseInt(albumId) 
+        album.id === numericAlbumId 
           ? { ...album, photoCount: album.photoCount + 1 }
           : album
       ));
+      console.log('Contador de álbum actualizado para ID:', numericAlbumId);
     }
 
     return newPhoto;
