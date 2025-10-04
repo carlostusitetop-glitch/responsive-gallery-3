@@ -67,19 +67,29 @@ const UploadPage = () => {
 
   const handleFiles = (newFiles) => {
     const imageFiles = newFiles.filter(file => file.type.startsWith('image/'));
-    const fileObjects = imageFiles.map((file, index) => ({
-      id: Date.now() + index,
-      file,
-      name: file.name,
-      size: file.size,
-      preview: URL.createObjectURL(file),
-      category: '',
-      subcategory: '',
-      album: '', // Añadir campo de álbum
-      title: file.name.replace(/\.[^/.]+$/, ''),
-      tags: '',
-      status: 'pending'
-    }));
+    const fileObjects = imageFiles.map((file, index) => {
+      let preview = '';
+      try {
+        preview = URL.createObjectURL(file);
+      } catch (error) {
+        console.warn('No se pudo crear preview para:', file.name);
+        preview = 'https://via.placeholder.com/400x300?text=Imagen';
+      }
+      
+      return {
+        id: Date.now() + index + Math.random(),
+        file,
+        name: file.name,
+        size: file.size,
+        preview: preview,
+        category: '',
+        subcategory: '',
+        album: '', // Campo de álbum requerido
+        title: file.name.replace(/\.[^/.]+$/, ''),
+        tags: '',
+        status: 'pending'
+      };
+    });
     setFiles(prev => [...prev, ...fileObjects]);
   };
 
