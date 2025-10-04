@@ -24,7 +24,12 @@ const Footer = () => {
             <ul className="space-y-2">
               <li>
                 <a href="/gallery" className="hover:text-blue-400 transition-colors">
-                  Galería
+                  Explorar Marcas
+                </a>
+              </li>
+              <li>
+                <a href="/albums" className="hover:text-blue-400 transition-colors">
+                  Mis Colecciones
                 </a>
               </li>
             </ul>
