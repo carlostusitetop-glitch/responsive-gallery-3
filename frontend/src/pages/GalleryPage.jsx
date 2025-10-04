@@ -194,7 +194,8 @@ const GalleryPage = () => {
 
         {/* Categories Overview */}
         <div className="mb-8">
-          <h2 className="text-xl font-semibold text-gray-900 mb-4">Explorar por Marca</h2>
+          <h2 className="text-xl font-semibold text-gray-900 mb-4">🏭 Marcas Disponibles</h2>
+          <p className="text-gray-600 mb-6">Haz clic en cualquier marca para explorar sus modelos y subcategorías</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-8">
             {mockCategories.map(category => (
               <CategoryCard key={category.id} category={category} />
