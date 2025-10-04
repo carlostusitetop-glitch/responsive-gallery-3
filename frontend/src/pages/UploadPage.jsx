@@ -176,7 +176,7 @@ const UploadPage = () => {
               </Button>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
+            <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
               <div>
                 <label className="block text-xs font-medium text-gray-700 mb-1">
                   {t('title')}
@@ -192,7 +192,30 @@ const UploadPage = () => {
               
               <div>
                 <label className="block text-xs font-medium text-gray-700 mb-1">
-                  {t('category')} *
+                  Álbum
+                </label>
+                <Select
+                  value={file.album}
+                  onValueChange={(value) => updateFileData(file.id, 'album', value)}
+                  disabled={uploading}
+                >
+                  <SelectTrigger className="text-sm">
+                    <SelectValue placeholder="Seleccionar álbum" />
+                  </SelectTrigger>
+                  <SelectContent>
+                    <SelectItem value="new">+ Crear nuevo álbum</SelectItem>
+                    {mockAlbums.map(album => (
+                      <SelectItem key={album.id} value={album.id.toString()}>
+                        {album.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              
+              <div>
+                <label className="block text-xs font-medium text-gray-700 mb-1">
+                  {t('category')}
                 </label>
                 <Select
                   value={file.category}
