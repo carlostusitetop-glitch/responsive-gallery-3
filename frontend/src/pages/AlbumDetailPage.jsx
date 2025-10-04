@@ -223,7 +223,10 @@ const AlbumDetailPage = () => {
                 Ver Presentación
               </Button>
               {canUpload() && (
-                <Button className="bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white shadow-lg transform hover:scale-105 transition-all duration-300">
+                <Button 
+                  className="bg-gradient-to-r from-blue-500 to-cyan-500 hover:from-blue-600 hover:to-cyan-600 text-white shadow-lg transform hover:scale-105 transition-all duration-300"
+                  onClick={handleAddPhotos}
+                >
                   <Plus className="mr-2 h-4 w-4" />
                   Añadir Más Fotos
                 </Button>
