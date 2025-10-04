@@ -82,6 +82,21 @@ export const PhotoProvider = ({ children }) => {
     return photos.filter(photo => photo.albumId === parseInt(albumId));
   };
 
+  const deletePhoto = (photoId) => {
+    const photoToDelete = photos.find(p => p.id === photoId);
+    if (photoToDelete && photoToDelete.albumId) {
+      // Actualizar contador del álbum
+      setAlbums(prev => prev.map(album => 
+        album.id === photoToDelete.albumId 
+          ? { ...album, photoCount: Math.max(0, album.photoCount - 1) }
+          : album
+      ));
+    }
+    
+    // Eliminar foto
+    setPhotos(prev => prev.filter(photo => photo.id !== photoId));
+  };
+
   const deleteAlbum = (albumId) => {
     setAlbums(prev => prev.filter(album => album.id !== albumId));
     // También eliminar las fotos del álbum o moverlas a sin álbum
