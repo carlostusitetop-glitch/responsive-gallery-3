@@ -92,7 +92,7 @@ const AlbumsPage = () => {
                   onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
-                    deleteAlbum(album.id);
+                    handleDeleteAlbum(album.id);
                   }}
                 >
                   <Trash2 className="h-3 w-3" />
