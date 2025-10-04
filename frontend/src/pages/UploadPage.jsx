@@ -166,15 +166,22 @@ const UploadPage = () => {
   };
 
   const handleUpload = () => {
-    if (files.length === 0) return;
+    console.log('🚀 Iniciando upload de fotos...');
+    console.log('Archivos a subir:', files);
+    
+    if (files.length === 0) {
+      alert('⚠️ No hay archivos para subir. Selecciona algunas fotos primero.');
+      return;
+    }
     
     // Validar que todos los archivos tengan álbum seleccionado
     const filesWithoutAlbum = files.filter(file => !file.album);
     if (filesWithoutAlbum.length > 0) {
-      alert('Por favor, selecciona un álbum para todas las fotos antes de subir.');
+      alert(`⚠️ Faltan álbumes: ${filesWithoutAlbum.length} foto(s) no tienen álbum asignado. Por favor, selecciona un álbum para todas las fotos.`);
       return;
     }
 
+    console.log('✅ Validaciones pasadas, iniciando upload...');
     simulateUpload();
   };
 
