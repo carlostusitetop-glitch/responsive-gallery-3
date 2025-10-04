@@ -110,8 +110,28 @@ const UploadPage = () => {
         if (prev >= 100) {
           clearInterval(interval);
           setUploading(false);
+          
+          // Guardar fotos realmente
+          files.forEach(file => {
+            // Si seleccionó "crear nuevo álbum", crear uno primero
+            let albumId = file.album;
+            if (file.album === 'new') {
+              const newAlbum = createAlbum({
+                name: `Álbum ${file.title}`,
+                description: 'Álbum creado automáticamente'
+              });
+              albumId = newAlbum.id.toString();
+            }
+            
+            // Añadir la foto
+            addPhoto(file, albumId);
+          });
+          
           // Marcar archivos como subidos
           setFiles(files.map(file => ({ ...file, status: 'uploaded' })));
+          
+          // Mostrar mensaje de éxito
+          alert(`¡${files.length} foto(s) guardada(s) exitosamente!`);
           return 100;
         }
         return prev + 10;
