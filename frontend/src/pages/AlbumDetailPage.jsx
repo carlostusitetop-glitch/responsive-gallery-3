@@ -51,6 +51,23 @@ const AlbumDetailPage = () => {
     setSelectedPhoto(albumPhotos[newIndex]);
   };
 
+  const handleAddPhotos = () => {
+    // Redirigir a upload con álbum preseleccionado
+    navigate(`/upload?album=${albumId}`);
+  };
+
+  const handleDeletePhoto = (photoId) => {
+    if (!canUpload()) {
+      alert('Solo los administradores pueden eliminar fotos');
+      return;
+    }
+    
+    if (confirm('¿Estás seguro de que quieres eliminar esta foto?')) {
+      deletePhoto(photoId);
+      setIsPhotoModalOpen(false);
+    }
+  };
+
   // Componente estilo Instagram - Vista cuadrada
   const InstagramPhotoCard = ({ photo, index }) => (
     <div 
