@@ -74,156 +74,131 @@ const PhotoModal = ({
 
   return (
     <Dialog open={isOpen} onOpenChange={onClose}>
-      <DialogContent className="max-w-6xl max-h-[95vh] overflow-hidden p-0">
-        <div className="relative">
-          {/* Close button */}
-          <Button
-            variant="ghost"
-            size="icon"
-            className="absolute top-4 right-4 z-20 bg-black/70 text-white hover:bg-black/90 rounded-full"
-            onClick={onClose}
-          >
-            <X className="h-5 w-5" />
-          </Button>
-
-          {/* Navigation arrows */}
-          {hasPrevious && (
-            <Button
-              variant="ghost"
-              size="icon"
-              className="absolute left-4 top-1/2 transform -translate-y-1/2 z-20 bg-black/70 text-white hover:bg-black/90 rounded-full h-12 w-12"
-              onClick={() => onNavigate && onNavigate('prev')}
-            >
-              <ChevronLeft className="h-6 w-6" />
-            </Button>
-          )}
-
-          {hasNext && (
-            <Button
-              variant="ghost"
-              size="icon"
-              className="absolute right-4 top-1/2 transform -translate-y-1/2 z-20 bg-black/70 text-white hover:bg-black/90 rounded-full h-12 w-12"
-              onClick={() => onNavigate && onNavigate('next')}
-            >
-              <ChevronRight className="h-6 w-6" />
-            </Button>
-          )}
-
-          {/* Photo counter */}
-          {photos.length > 1 && (
-            <div className="absolute top-4 left-4 z-20 bg-black/70 text-white px-3 py-1 rounded-full text-sm">
-              {currentIndex + 1} / {photos.length}
+      <DialogContent className="max-w-md md:max-w-4xl max-h-[95vh] overflow-hidden p-0 bg-black">
+        {/* Instagram-style modal */}
+        <div className="relative w-full h-[95vh] flex flex-col bg-black">
+          
+          {/* Header - Instagram style */}
+          <div className="flex items-center justify-between p-4 bg-black/80 backdrop-blur-sm relative z-20">
+            <div className="flex items-center space-x-3">
+              <div className="w-8 h-8 bg-gradient-to-r from-pink-500 to-orange-500 rounded-full flex items-center justify-center">
+                <Camera className="h-4 w-4 text-white" />
+              </div>
+              <span className="text-white font-medium text-sm">TruckGallery</span>
             </div>
-          )}
+            
+            {/* Photo counter - Instagram dots style */}
+            {photos.length > 1 && (
+              <div className="flex space-x-1">
+                {photos.map((_, index) => (
+                  <div
+                    key={index}
+                    className={`w-1.5 h-1.5 rounded-full ${
+                      index === currentIndex ? 'bg-white' : 'bg-white/30'
+                    }`}
+                  />
+                ))}
+              </div>
+            )}
 
-          {/* Photo */}
-          <div className="relative bg-black flex items-center justify-center">
+            <Button
+              variant="ghost"
+              size="icon"
+              className="text-white hover:bg-white/10"
+              onClick={onClose}
+            >
+              <X className="h-5 w-5" />
+            </Button>
+          </div>
+
+          {/* Photo area - Touch enabled */}
+          <div 
+            className="flex-1 flex items-center justify-center relative"
+            onTouchStart={onTouchStart}
+            onTouchMove={onTouchMove}
+            onTouchEnd={onTouchEnd}
+            onClick={() => setShowActions(!showActions)}
+          >
             <img
               src={photo.url}
               alt={photo.title}
-              className="w-full max-h-[70vh] object-contain cursor-zoom-in"
-              onClick={(e) => {
-                // Permitir zoom al hacer clic en la imagen
-                if (e.target.style.transform === 'scale(2)') {
-                  e.target.style.transform = 'scale(1)';
-                  e.target.style.cursor = 'zoom-in';
-                } else {
-                  e.target.style.transform = 'scale(2)';
-                  e.target.style.cursor = 'zoom-out';
-                }
-              }}
+              className="max-w-full max-h-full object-contain"
+              draggable={false}
             />
-            
-            {/* Action buttons overlay */}
-            <div className="absolute bottom-4 left-4 flex space-x-2 z-10">
-              <Button
-                size="sm"
-                variant="secondary"
-                onClick={() => onLike(photo.id)}
-                className="bg-white/95 hover:bg-white shadow-lg"
-              >
-                <Heart className={`h-4 w-4 mr-1 ${isLiked ? 'text-red-500 fill-current' : 'text-gray-600'}`} />
-                {isLiked ? 'Me gusta' : 'Like'}
-              </Button>
-              <Button size="sm" variant="secondary" className="bg-white/95 hover:bg-white shadow-lg">
-                <Download className="h-4 w-4 mr-1 text-gray-600" />
-                Descargar
-              </Button>
-              <Button size="sm" variant="secondary" className="bg-white/95 hover:bg-white shadow-lg">
-                <Share2 className="h-4 w-4 mr-1 text-gray-600" />
-                Compartir
-              </Button>
+
+            {/* Swipe indicators - only on touch devices */}
+            <div className="md:hidden">
+              {hasPrevious && (
+                <div className="absolute left-2 top-1/2 transform -translate-y-1/2 text-white/50">
+                  <ChevronLeft className="h-8 w-8" />
+                </div>
+              )}
+              {hasNext && (
+                <div className="absolute right-2 top-1/2 transform -translate-y-1/2 text-white/50">
+                  <ChevronRight className="h-8 w-8" />
+                </div>
+              )}
             </div>
 
-            {/* Zoom hint */}
-            <div className="absolute top-4 left-4 z-10">
-              <div className="bg-black/70 text-white text-xs px-2 py-1 rounded">
-                Haz clic para hacer zoom
-              </div>
+            {/* Desktop navigation arrows */}
+            <div className="hidden md:block">
+              {hasPrevious && (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="absolute left-4 top-1/2 transform -translate-y-1/2 text-white hover:bg-white/10 h-12 w-12"
+                  onClick={() => onNavigate && onNavigate('prev')}
+                >
+                  <ChevronLeft className="h-6 w-6" />
+                </Button>
+              )}
+              {hasNext && (
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="absolute right-4 top-1/2 transform -translate-y-1/2 text-white hover:bg-white/10 h-12 w-12"
+                  onClick={() => onNavigate && onNavigate('next')}
+                >
+                  <ChevronRight className="h-6 w-6" />
+                </Button>
+              )}
             </div>
           </div>
 
-          {/* Photo details */}
-          <div className="p-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Left column - Basic info */}
-              <div>
-                <h2 className="text-2xl font-bold text-gray-900 mb-4">{photo.title}</h2>
-                
-                <div className="space-y-3">
-                  <div className="flex items-center space-x-2">
-                    <Camera className="h-4 w-4 text-gray-500" />
-                    <span className="text-sm text-gray-600">{t('category')}:</span>
-                    <Badge variant="secondary" className="bg-blue-50 text-blue-700">
-                      {t(photo.category)}
-                    </Badge>
-                  </div>
-
-                  {photo.subcategory && (
-                    <div className="flex items-center space-x-2">
-                      <Tag className="h-4 w-4 text-gray-500" />
-                      <span className="text-sm text-gray-600">{t('subcategory')}:</span>
-                      <Badge variant="outline">
-                        {photo.subcategory}
-                      </Badge>
-                    </div>
-                  )}
-
-                  <div className="flex items-center space-x-2">
-                    <Calendar className="h-4 w-4 text-gray-500" />
-                    <span className="text-sm text-gray-600">Fecha:</span>
-                    <span className="text-sm text-gray-900">
-                      {new Date(photo.dateUploaded).toLocaleDateString()}
-                    </span>
-                  </div>
-                </div>
+          {/* Bottom Actions - Instagram style */}
+          <div className={`bg-black/80 backdrop-blur-sm p-4 transition-transform duration-300 ${showActions ? 'translate-y-0' : 'translate-y-full md:translate-y-0'}`}>
+            <div className="flex items-center justify-between mb-3">
+              <div className="flex items-center space-x-4">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="text-white hover:bg-white/10"
+                  onClick={() => onLike && onLike(photo.id)}
+                >
+                  <Heart className={`h-6 w-6 ${isLiked ? 'text-red-500 fill-current' : ''}`} />
+                </Button>
+                <Button variant="ghost" size="icon" className="text-white hover:bg-white/10">
+                  <Share2 className="h-6 w-6" />
+                </Button>
+                <Button variant="ghost" size="icon" className="text-white hover:bg-white/10">
+                  <Download className="h-6 w-6" />
+                </Button>
               </div>
+              <Button variant="ghost" size="icon" className="text-white hover:bg-white/10">
+                <Bookmark className="h-6 w-6" />
+              </Button>
+            </div>
 
-              {/* Right column - Tags and metadata */}
-              <div>
-                <h3 className="text-lg font-semibold text-gray-900 mb-3">{t('tags')}</h3>
-                <div className="flex flex-wrap gap-2">
-                  {photo.tags.map((tag, index) => (
-                    <span
-                      key={index}
-                      className="text-xs bg-gray-100 text-gray-600 px-3 py-1 rounded-full"
-                    >
-                      #{tag}
-                    </span>
-                  ))}
-                </div>
+            <div className="text-white">
+              <p className="font-medium text-sm mb-1">{photo.title}</p>
+              <p className="text-gray-300 text-xs">
+                {new Date(photo.dateUploaded).toLocaleDateString()} • {t(photo.category)}
+              </p>
+            </div>
 
-                {/* Additional metadata */}
-                <div className="mt-6 p-4 bg-gray-50 rounded-lg">
-                  <h4 className="text-sm font-semibold text-gray-700 mb-2">Metadata</h4>
-                  <div className="space-y-1 text-xs text-gray-600">
-                    <div>ID: {photo.id}</div>
-                    <div>Formato: JPG</div>
-                    <div>Resolución: 1920x1080</div>
-                    <div>Tamaño: 2.3 MB</div>
-                  </div>
-                </div>
-              </div>
+            {/* Mobile swipe hint */}
+            <div className="md:hidden mt-2 text-center">
+              <p className="text-gray-400 text-xs">Desliza para navegar • Toca para mostrar/ocultar controles</p>
             </div>
           </div>
         </div>
