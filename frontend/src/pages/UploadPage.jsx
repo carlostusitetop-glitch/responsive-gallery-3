@@ -111,27 +111,43 @@ const UploadPage = () => {
           clearInterval(interval);
           setUploading(false);
           
-          // Guardar fotos realmente
-          files.forEach(file => {
-            // Si seleccionó "crear nuevo álbum", crear uno primero
-            let albumId = file.album;
-            if (file.album === 'new') {
-              const newAlbum = createAlbum({
-                name: `Álbum ${file.title}`,
-                description: 'Álbum creado automáticamente'
-              });
-              albumId = newAlbum.id.toString();
-            }
+          try {
+            // Guardar fotos realmente
+            let savedCount = 0;
+            files.forEach(file => {
+              // Si seleccionó "crear nuevo álbum", crear uno primero
+              let albumId = file.album;
+              if (file.album === 'new') {
+                const newAlbum = createAlbum({
+                  name: `Álbum ${file.title}`,
+                  description: 'Álbum creado automáticamente'
+                });
+                albumId = newAlbum.id.toString();
+                console.log('Nuevo álbum creado:', newAlbum);
+              }
+              
+              // Añadir la foto
+              console.log('Guardando foto:', file.title, 'en álbum:', albumId);
+              addPhoto(file, albumId);
+              savedCount++;
+            });
             
-            // Añadir la foto
-            addPhoto(file, albumId);
-          });
+            // Marcar archivos como subidos
+            setFiles(files.map(file => ({ ...file, status: 'uploaded' })));
+            
+            // Mostrar mensaje de éxito y redirigir
+            alert(`¡${savedCount} foto(s) guardada(s) exitosamente en el álbum!`);
+            
+            // Limpiar archivos después de un momento
+            setTimeout(() => {
+              setFiles([]);
+            }, 2000);
+            
+          } catch (error) {
+            console.error('Error guardando fotos:', error);
+            alert('Hubo un error guardando las fotos. Inténtalo de nuevo.');
+          }
           
-          // Marcar archivos como subidos
-          setFiles(files.map(file => ({ ...file, status: 'uploaded' })));
-          
-          // Mostrar mensaje de éxito
-          alert(`¡${files.length} foto(s) guardada(s) exitosamente!`);
           return 100;
         }
         return prev + 10;
