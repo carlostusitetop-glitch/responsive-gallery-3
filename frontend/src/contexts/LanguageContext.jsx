@@ -33,6 +33,15 @@ const translations = {
     albumNamePlaceholder: 'Ej: Flota de invierno 2024',
     searchAlbums: 'Buscar álbumes...',
     
+    // Albums (Portuguese)
+    myAlbums: 'Meus Álbuns',
+    organizePhotos: 'Organize suas fotos em coleções temáticas',
+    createAlbum: 'Criar Álbum',
+    createNewAlbum: 'Criar Novo Álbum',
+    albumName: 'Nome do álbum',
+    albumNamePlaceholder: 'Ex: Frota de inverno 2024',
+    searchAlbums: 'Buscar álbuns...',
+    
     // Features
     easyUpload: 'Subida Fácil',
     easyUploadDesc: 'Sube múltiples fotos de una vez con nuestra interfaz intuitiva',
