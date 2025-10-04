@@ -399,7 +399,7 @@ const UploadPage = () => {
                       preview: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=400',
                       category: 'scania',
                       subcategory: 'R Series',
-                      album: albums[0]?.id.toString() || '',
+                      album: preselectedAlbum || albums[0]?.id.toString() || '',
                       title: 'Camión Scania Demo',
                       tags: 'demo, scania, prueba',
                       status: 'pending'
