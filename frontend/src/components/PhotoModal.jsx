@@ -14,9 +14,11 @@ const PhotoModal = ({
   isLiked, 
   photos = [], 
   currentIndex = 0, 
-  onNavigate 
+  onNavigate,
+  onDelete 
 }) => {
   const { t } = useLanguage();
+  const { canUpload } = useAuth();
   const [touchStart, setTouchStart] = useState(null);
   const [touchEnd, setTouchEnd] = useState(null);
   const [showActions, setShowActions] = useState(false);
