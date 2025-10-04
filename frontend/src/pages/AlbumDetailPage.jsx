@@ -239,6 +239,7 @@ const AlbumDetailPage = () => {
           photos={albumPhotos}
           currentIndex={selectedPhotoIndex}
           onNavigate={navigatePhoto}
+          onDelete={handleDeletePhoto}
         />
       </div>
     </div>
