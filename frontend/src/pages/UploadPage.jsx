@@ -73,6 +73,7 @@ const UploadPage = () => {
       preview: URL.createObjectURL(file),
       category: '',
       subcategory: '',
+      album: '', // Añadir campo de álbum
       title: file.name.replace(/\.[^/.]+$/, ''),
       tags: '',
       status: 'pending'
