@@ -49,7 +49,7 @@ const CategoryDetailPage = () => {
   };
 
   const navigatePhoto = (direction) => {
-    if (!selectedPhotoIndex === null) return;
+    if (selectedPhotoIndex === null) return;
     
     let newIndex;
     if (direction === 'next') {
