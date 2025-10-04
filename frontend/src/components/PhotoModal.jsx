@@ -2,8 +2,9 @@ import React, { useEffect, useCallback, useState } from 'react';
 import { Dialog, DialogContent } from './ui/dialog';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
-import { X, Download, Share2, Heart, Calendar, Tag, Camera, ChevronLeft, ChevronRight, Bookmark } from 'lucide-react';
+import { X, Download, Share2, Heart, Calendar, Tag, Camera, ChevronLeft, ChevronRight, Bookmark, Trash2 } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
+import { useAuth } from '../contexts/AuthContext';
 
 const PhotoModal = ({ 
   photo, 
