@@ -15,6 +15,7 @@ import { usePhoto } from '../contexts/PhotoContext';
 const UploadPage = () => {
   const { t } = useLanguage();
   const { canUpload } = useAuth();
+  const { albums, addPhoto, createAlbum } = usePhoto();
   const [dragOver, setDragOver] = useState(false);
   const [files, setFiles] = useState([]);
   const [uploading, setUploading] = useState(false);
