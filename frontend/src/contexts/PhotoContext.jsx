@@ -114,6 +114,7 @@ export const PhotoProvider = ({ children }) => {
       addPhoto,
       createAlbum,
       getAlbumPhotos,
+      deletePhoto,
       deleteAlbum,
       setAlbums
     }}>
