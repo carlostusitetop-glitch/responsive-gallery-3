@@ -277,6 +277,9 @@ const CategoryDetailPage = () => {
           onClose={() => setIsPhotoModalOpen(false)}
           onLike={toggleLike}
           isLiked={selectedPhoto ? likedPhotos.has(selectedPhoto.id) : false}
+          photos={filteredPhotos}
+          currentIndex={selectedPhotoIndex || 0}
+          onNavigate={navigatePhoto}
         />
       </div>
     </div>
