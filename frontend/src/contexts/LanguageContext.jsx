@@ -24,7 +24,14 @@ const translations = {
     photosUploaded: 'Fotos Subidas',
     activeUsers: 'Usuarios Activos',
     categories: 'Categorías',
-    // albumsCreated removed
+    // Albums
+    myAlbums: 'Mis Álbumes',
+    organizePhotos: 'Organiza tus fotos en colecciones temáticas',
+    createAlbum: 'Crear Álbum',
+    createNewAlbum: 'Crear Nuevo Álbum',
+    albumName: 'Nombre del álbum',
+    albumNamePlaceholder: 'Ej: Flota de invierno 2024',
+    searchAlbums: 'Buscar álbumes...',
     
     // Features
     easyUpload: 'Subida Fácil',
