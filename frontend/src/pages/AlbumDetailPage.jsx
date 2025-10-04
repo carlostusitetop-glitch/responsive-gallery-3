@@ -13,15 +13,15 @@ const AlbumDetailPage = () => {
   const { albumId } = useParams();
   const { t } = useLanguage();
   const { canUpload } = useAuth();
+  const { albums, getAlbumPhotos } = usePhoto();
   const [viewMode, setViewMode] = useState('grid');
   const [likedPhotos, setLikedPhotos] = useState(new Set());
   const [selectedPhoto, setSelectedPhoto] = useState(null);
   const [selectedPhotoIndex, setSelectedPhotoIndex] = useState(0);
   const [isPhotoModalOpen, setIsPhotoModalOpen] = useState(false);
 
-  const album = mockAlbums.find(album => album.id === parseInt(albumId));
-  // Para el demo, vamos a mostrar algunas fotos del álbum
-  const albumPhotos = mockPhotos.slice(0, 6); // Simular fotos del álbum
+  const album = albums.find(album => album.id === parseInt(albumId));
+  const albumPhotos = getAlbumPhotos(parseInt(albumId));
 
   const toggleLike = (photoId) => {
     const newLiked = new Set(likedPhotos);
