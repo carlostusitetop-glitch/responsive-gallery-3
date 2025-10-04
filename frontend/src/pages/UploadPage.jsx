@@ -399,12 +399,28 @@ const UploadPage = () => {
                   <div className="flex items-center space-x-4">
                     <div className="flex-1">
                       <div className="flex items-center justify-between mb-2">
-                        <span className="text-sm font-medium">{t('uploadingFiles')}</span>
+                        <span className="text-sm font-medium">📤 {t('uploadingFiles')}</span>
                         <span className="text-sm text-gray-600">{uploadProgress}%</span>
                       </div>
                       <Progress value={uploadProgress} className="h-2" />
+                      <p className="text-xs text-blue-600 mt-2">Guardando en álbumes seleccionados...</p>
                     </div>
                   </div>
+                </CardContent>
+              </Card>
+            )}
+
+            {/* Success Message */}
+            {files.some(f => f.status === 'uploaded') && (
+              <Card className="mb-6 border-green-200 bg-green-50">
+                <CardContent className="p-4">
+                  <div className="flex items-center space-x-2 text-green-800">
+                    <Check className="h-5 w-5" />
+                    <span className="font-medium">¡Fotos guardadas exitosamente!</span>
+                  </div>
+                  <p className="text-sm text-green-600 mt-1">
+                    Ve a la sección "Álbumes" para ver tus fotos guardadas
+                  </p>
                 </CardContent>
               </Card>
             )}
