@@ -7,9 +7,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '.
 import { Alert, AlertDescription } from '../components/ui/alert';
 import { Progress } from '../components/ui/progress';
 import { Upload, X, Image, Check, AlertCircle, Plus, Lock } from 'lucide-react';
-import { mockCategories, mockAlbums } from '../mockData';
+import { mockCategories } from '../mockData';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
+import { usePhoto } from '../contexts/PhotoContext';
 
 const UploadPage = () => {
   const { t } = useLanguage();
