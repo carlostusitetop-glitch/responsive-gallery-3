@@ -42,8 +42,24 @@ const CategoryDetailPage = () => {
   };
 
   const openPhotoModal = (photo) => {
+    const photoIndex = filteredPhotos.findIndex(p => p.id === photo.id);
     setSelectedPhoto(photo);
+    setSelectedPhotoIndex(photoIndex);
     setIsPhotoModalOpen(true);
+  };
+
+  const navigatePhoto = (direction) => {
+    if (!selectedPhotoIndex === null) return;
+    
+    let newIndex;
+    if (direction === 'next') {
+      newIndex = selectedPhotoIndex < filteredPhotos.length - 1 ? selectedPhotoIndex + 1 : 0;
+    } else {
+      newIndex = selectedPhotoIndex > 0 ? selectedPhotoIndex - 1 : filteredPhotos.length - 1;
+    }
+    
+    setSelectedPhotoIndex(newIndex);
+    setSelectedPhoto(filteredPhotos[newIndex]);
   };
 
   const PhotoCard = ({ photo }) => (
