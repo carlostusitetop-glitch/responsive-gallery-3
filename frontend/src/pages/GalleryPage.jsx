@@ -280,6 +280,8 @@ const GalleryPage = () => {
           onClose={() => setIsPhotoModalOpen(false)}
           onLike={toggleLike}
           isLiked={selectedPhoto ? likedPhotos.has(selectedPhoto.id) : false}
+          photos={[selectedPhoto].filter(Boolean)}
+          currentIndex={0}
         />
       </div>
     </div>
