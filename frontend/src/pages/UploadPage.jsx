@@ -88,7 +88,7 @@ const UploadPage = () => {
         preview: preview,
         category: '',
         subcategory: '',
-        album: '', // Campo de álbum requerido
+        album: preselectedAlbum || '', // Preseleccionar álbum si viene de URL
         title: file.name.replace(/\.[^/.]+$/, ''),
         tags: '',
         status: 'pending'
