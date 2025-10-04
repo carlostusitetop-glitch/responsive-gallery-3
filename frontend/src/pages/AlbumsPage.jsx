@@ -120,8 +120,8 @@ const AlbumsPage = () => {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-gray-900 mb-2">{t('myAlbums')}</h1>
-            <p className="text-gray-600">{t('organizePhotos')}</p>
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">📚 Mis Colecciones</h1>
+            <p className="text-gray-600">Crea y organiza álbumes personalizados con tus fotos favoritas de camiones</p>
           </div>
           {canUpload() && (
             <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
