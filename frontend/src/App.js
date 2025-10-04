@@ -18,23 +18,25 @@ function App() {
   return (
     <LanguageProvider>
       <AuthProvider>
-        <div className="App min-h-screen flex flex-col bg-gray-50">
-          <BrowserRouter>
-            <Header />
-            <main className="flex-1">
-              <Routes>
-                <Route path="/" element={<HomePage />} />
-                <Route path="/gallery" element={<GalleryPage />} />
-                <Route path="/category/:categoryKey" element={<CategoryDetailPage />} />
-                <Route path="/albums" element={<AlbumsPage />} />
-                <Route path="/album/:albumId" element={<AlbumDetailPage />} />
-                <Route path="/upload" element={<UploadPage />} />
-              </Routes>
-            </main>
-            <Footer />
-            <Toaster />
-          </BrowserRouter>
-        </div>
+        <PhotoProvider>
+          <div className="App min-h-screen flex flex-col bg-gray-50">
+            <BrowserRouter>
+              <Header />
+              <main className="flex-1">
+                <Routes>
+                  <Route path="/" element={<HomePage />} />
+                  <Route path="/gallery" element={<GalleryPage />} />
+                  <Route path="/category/:categoryKey" element={<CategoryDetailPage />} />
+                  <Route path="/albums" element={<AlbumsPage />} />
+                  <Route path="/album/:albumId" element={<AlbumDetailPage />} />
+                  <Route path="/upload" element={<UploadPage />} />
+                </Routes>
+              </main>
+              <Footer />
+              <Toaster />
+            </BrowserRouter>
+          </div>
+        </PhotoProvider>
       </AuthProvider>
     </LanguageProvider>
   );
