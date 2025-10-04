@@ -142,10 +142,10 @@ const UploadPage = () => {
   const handleUpload = () => {
     if (files.length === 0) return;
     
-    // Validar que todos los archivos tengan categoría
-    const filesWithoutCategory = files.filter(file => !file.category);
-    if (filesWithoutCategory.length > 0) {
-      alert('Por favor, asigna una categoría a todas las fotos antes de subir.');
+    // Validar que todos los archivos tengan álbum seleccionado
+    const filesWithoutAlbum = files.filter(file => !file.album);
+    if (filesWithoutAlbum.length > 0) {
+      alert('Por favor, selecciona un álbum para todas las fotos antes de subir.');
       return;
     }
 
