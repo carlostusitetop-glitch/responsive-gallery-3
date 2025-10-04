@@ -7,9 +7,9 @@ import { Input } from '../components/ui/input';
 import { Alert, AlertDescription } from '../components/ui/alert';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from '../components/ui/dialog';
 import { Plus, Search, Calendar, Image, Edit, Trash2, FolderOpen, Shield, Eye } from 'lucide-react';
-import { mockAlbums } from '../mockData';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
+import { usePhoto } from '../contexts/PhotoContext';
 
 const AlbumsPage = () => {
   const { t } = useLanguage();
