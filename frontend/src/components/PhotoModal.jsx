@@ -1,8 +1,8 @@
-import React, { useEffect, useCallback } from 'react';
+import React, { useEffect, useCallback, useState } from 'react';
 import { Dialog, DialogContent } from './ui/dialog';
 import { Button } from './ui/button';
 import { Badge } from './ui/badge';
-import { X, Download, Share2, Heart, Calendar, Tag, Camera, ChevronLeft, ChevronRight } from 'lucide-react';
+import { X, Download, Share2, Heart, Calendar, Tag, Camera, ChevronLeft, ChevronRight, Bookmark } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 
 const PhotoModal = ({ 
