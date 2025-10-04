@@ -145,7 +145,7 @@ export const mockAlbums = [
     id: 1,
     name: 'Flota Scania 2024',
     description: 'Nuevos camiones Scania adquiridos este año',
-    photoCount: 24,
+    photoCount: 3,
     coverPhoto: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=400',
     createdDate: '2024-01-01',
     category: 'scania'
@@ -154,7 +154,7 @@ export const mockAlbums = [
     id: 2,
     name: 'Camiones Volvo Premium',
     description: 'Serie premium de camiones Volvo',
-    photoCount: 15,
+    photoCount: 2,
     coverPhoto: 'https://images.unsplash.com/photo-1601584115197-04ecc0da31d7?w=400',
     createdDate: '2024-01-05',
     category: 'volvo'
@@ -163,18 +163,9 @@ export const mockAlbums = [
     id: 3,
     name: 'Mercedes-Benz Actros',
     description: 'Colección de camiones Mercedes-Benz Actros',
-    photoCount: 8,
+    photoCount: 1,
     coverPhoto: 'https://images.unsplash.com/photo-1566473965997-3de9c817e938?w=400',
     createdDate: '2024-01-10',
     category: 'mercedesBenz'
-  },
-  {
-    id: 4,
-    name: 'Nuevas Adquisiciones',
-    description: 'Últimos camiones añadidos a la flota',
-    photoCount: 12,
-    coverPhoto: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?w=400',
-    createdDate: '2024-01-12',
-    category: 'mixed'
   }
 ];
