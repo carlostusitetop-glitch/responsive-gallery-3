@@ -380,6 +380,34 @@ const UploadPage = () => {
               <div className="mt-4 text-sm text-gray-500">
                 {t('supportedFormats')}
               </div>
+              
+              {/* Demo button - Solo para pruebas */}
+              <div className="mt-4">
+                <Button 
+                  variant="outline" 
+                  size="sm"
+                  onClick={() => {
+                    // Agregar foto de prueba
+                    const demoFile = {
+                      id: Date.now() + Math.random(),
+                      name: 'camion-demo.jpg',
+                      size: 2048000,
+                      preview: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=400',
+                      category: 'scania',
+                      subcategory: 'R Series',
+                      album: albums[0]?.id.toString() || '',
+                      title: 'Camión Scania Demo',
+                      tags: 'demo, scania, prueba',
+                      status: 'pending'
+                    };
+                    setFiles(prev => [...prev, demoFile]);
+                  }}
+                  className="text-xs"
+                  disabled={uploading}
+                >
+                  🎯 Agregar Foto Demo (Para Pruebas)
+                </Button>
+              </div>
             </div>
           </CardContent>
         </Card>
