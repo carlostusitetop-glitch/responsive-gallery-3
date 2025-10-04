@@ -14,7 +14,7 @@ import { usePhoto } from '../contexts/PhotoContext';
 const AlbumsPage = () => {
   const { t } = useLanguage();
   const { canUpload, isAuthenticated } = useAuth();
-  const [albums, setAlbums] = useState(mockAlbums);
+  const { albums, createAlbum, deleteAlbum } = usePhoto();
   const [searchTerm, setSearchTerm] = useState('');
   const [isCreateDialogOpen, setIsCreateDialogOpen] = useState(false);
   const [newAlbum, setNewAlbum] = useState({ name: '', description: '' });
