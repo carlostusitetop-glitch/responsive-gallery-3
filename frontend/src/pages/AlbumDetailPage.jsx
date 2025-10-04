@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { Card, CardContent } from '../components/ui/card';
 import { Button } from '../components/ui/button';
 import { Badge } from '../components/ui/badge';
-import { ArrowLeft, Calendar, Image, Heart, Download, Share2, Grid, List, Plus } from 'lucide-react';
+import { ArrowLeft, Calendar, Image, Heart, Download, Share2, Grid, List, Plus, Play } from 'lucide-react';
 import { mockAlbums, mockPhotos } from '../mockData';
 import { useLanguage } from '../contexts/LanguageContext';
 import { useAuth } from '../contexts/AuthContext';
