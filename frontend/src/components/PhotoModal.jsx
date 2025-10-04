@@ -186,6 +186,18 @@ const PhotoModal = ({
                 <Button variant="ghost" size="icon" className="text-white hover:bg-white/10">
                   <Download className="h-6 w-6" />
                 </Button>
+                
+                {/* Botón eliminar - Solo admin */}
+                {canUpload() && (
+                  <Button 
+                    variant="ghost" 
+                    size="icon" 
+                    className="text-white hover:bg-red-500/20"
+                    onClick={() => onDelete && onDelete(photo.id)}
+                  >
+                    <Trash2 className="h-6 w-6 text-red-400" />
+                  </Button>
+                )}
               </div>
               <Button variant="ghost" size="icon" className="text-white hover:bg-white/10">
                 <Bookmark className="h-6 w-6" />
