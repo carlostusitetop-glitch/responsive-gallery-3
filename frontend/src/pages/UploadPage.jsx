@@ -16,6 +16,10 @@ const UploadPage = () => {
   const { t } = useLanguage();
   const { canUpload } = useAuth();
   const { albums, addPhoto, createAlbum } = usePhoto();
+  
+  // Obtener álbum preseleccionado de URL params
+  const urlParams = new URLSearchParams(window.location.search);
+  const preselectedAlbum = urlParams.get('album');
   const [dragOver, setDragOver] = useState(false);
   const [files, setFiles] = useState([]);
   const [uploading, setUploading] = useState(false);
