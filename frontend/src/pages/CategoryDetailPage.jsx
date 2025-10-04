@@ -18,6 +18,7 @@ const CategoryDetailPage = () => {
   const [viewMode, setViewMode] = useState('grid');
   const [likedPhotos, setLikedPhotos] = useState(new Set());
   const [selectedPhoto, setSelectedPhoto] = useState(null);
+  const [selectedPhotoIndex, setSelectedPhotoIndex] = useState(null);
   const [isPhotoModalOpen, setIsPhotoModalOpen] = useState(false);
 
   const category = mockCategories.find(cat => cat.key === categoryKey);
