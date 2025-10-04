@@ -17,7 +17,7 @@ export const PhotoProvider = ({ children }) => {
   const [albums, setAlbums] = useState(mockAlbums.map(album => ({...album, photoCount: 0})));
   
   // Inicializar con algunas fotos de demo solo una vez
-  React.useEffect(() => {
+  useEffect(() => {
     const demoPhotos = mockPhotos.slice(0, 6).map((photo, index) => ({
       ...photo,
       id: photo.id + 1000, // IDs únicos
