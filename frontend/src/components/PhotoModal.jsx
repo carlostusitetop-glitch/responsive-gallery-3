@@ -16,6 +16,35 @@ const PhotoModal = ({
   onNavigate 
 }) => {
   const { t } = useLanguage();
+  const [touchStart, setTouchStart] = useState(null);
+  const [touchEnd, setTouchEnd] = useState(null);
+  const [showActions, setShowActions] = useState(false);
+
+  // Swipe detection
+  const minSwipeDistance = 50;
+
+  const onTouchStart = (e) => {
+    setTouchEnd(null);
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+
+  const onTouchMove = (e) => {
+    setTouchEnd(e.targetTouches[0].clientX);
+  };
+
+  const onTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    const distance = touchStart - touchEnd;
+    const isLeftSwipe = distance > minSwipeDistance;
+    const isRightSwipe = distance < -minSwipeDistance;
+
+    if (isLeftSwipe && hasNext) {
+      onNavigate('next');
+    }
+    if (isRightSwipe && hasPrevious) {
+      onNavigate('prev');
+    }
+  };
 
   // Navegación con teclado
   const handleKeyPress = useCallback((event) => {
