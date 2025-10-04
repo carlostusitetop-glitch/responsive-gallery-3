@@ -26,27 +26,18 @@ const AlbumsPage = () => {
 
   const handleCreateAlbum = () => {
     if (newAlbum.name.trim()) {
-      const album = {
-        id: Date.now(),
-        name: newAlbum.name,
-        description: newAlbum.description,
-        photoCount: 0,
-        coverPhoto: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=400',
-        createdDate: new Date().toISOString().split('T')[0],
-        category: 'new'
-      };
-      setAlbums([album, ...albums]);
+      createAlbum(newAlbum);
       setNewAlbum({ name: '', description: '' });
       setIsCreateDialogOpen(false);
     }
   };
 
-  const deleteAlbum = (albumId) => {
+  const handleDeleteAlbum = (albumId) => {
     if (!canUpload()) {
       alert('Solo los administradores pueden eliminar álbumes');
       return;
     }
-    setAlbums(albums.filter(album => album.id !== albumId));
+    deleteAlbum(albumId);
   };
 
   const AlbumCard = ({ album }) => (
