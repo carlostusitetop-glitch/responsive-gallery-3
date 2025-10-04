@@ -12,7 +12,13 @@ export const usePhoto = () => {
 };
 
 export const PhotoProvider = ({ children }) => {
-  const [photos, setPhotos] = useState(mockPhotos);
+  // Inicializar con algunas fotos ya asignadas a álbumes
+  const initialPhotos = mockPhotos.map((photo, index) => ({
+    ...photo,
+    albumId: index < 3 ? 1 : index < 5 ? 2 : index < 6 ? 3 : null // Asignar primeras fotos a álbumes
+  }));
+  
+  const [photos, setPhotos] = useState(initialPhotos);
   const [albums, setAlbums] = useState(mockAlbums);
 
   const addPhoto = (photoData, albumId) => {
