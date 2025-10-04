@@ -226,9 +226,9 @@ const UploadPage = () => {
                   </SelectTrigger>
                   <SelectContent>
                     <SelectItem value="new">+ Crear nuevo álbum</SelectItem>
-                    {mockAlbums.map(album => (
+                    {albums.map(album => (
                       <SelectItem key={album.id} value={album.id.toString()}>
-                        {album.name}
+                        {album.name} ({album.photoCount} fotos)
                       </SelectItem>
                     ))}
                   </SelectContent>
