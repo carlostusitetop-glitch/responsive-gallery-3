@@ -13,7 +13,8 @@ const AlbumDetailPage = () => {
   const { albumId } = useParams();
   const { t } = useLanguage();
   const { canUpload } = useAuth();
-  const { albums, getAlbumPhotos } = usePhoto();
+  const { albums, getAlbumPhotos, deletePhoto } = usePhoto();
+  const navigate = useNavigate();
   const [viewMode, setViewMode] = useState('grid');
   const [likedPhotos, setLikedPhotos] = useState(new Set());
   const [selectedPhoto, setSelectedPhoto] = useState(null);
