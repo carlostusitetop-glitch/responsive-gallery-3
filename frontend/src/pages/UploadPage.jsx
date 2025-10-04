@@ -230,7 +230,7 @@ const UploadPage = () => {
               
               <div>
                 <label className="block text-xs font-medium text-gray-700 mb-1">
-                  Álbum
+                  Álbum *
                 </label>
                 <Select
                   value={file.album}
@@ -238,13 +238,13 @@ const UploadPage = () => {
                   disabled={uploading}
                 >
                   <SelectTrigger className="text-sm">
-                    <SelectValue placeholder="Seleccionar álbum" />
+                    <SelectValue placeholder="⚠️ Selecciona álbum" />
                   </SelectTrigger>
                   <SelectContent>
-                    <SelectItem value="new">+ Crear nuevo álbum</SelectItem>
+                    <SelectItem value="new">✨ Crear nuevo álbum</SelectItem>
                     {albums.map(album => (
                       <SelectItem key={album.id} value={album.id.toString()}>
-                        {album.name} ({album.photoCount} fotos)
+                        📚 {album.name} ({album.photoCount} fotos)
                       </SelectItem>
                     ))}
                   </SelectContent>
