@@ -12,14 +12,26 @@ export const usePhoto = () => {
 };
 
 export const PhotoProvider = ({ children }) => {
-  // Inicializar con algunas fotos ya asignadas a álbumes
-  const initialPhotos = mockPhotos.map((photo, index) => ({
-    ...photo,
-    albumId: index < 3 ? 1 : index < 5 ? 2 : index < 6 ? 3 : null // Asignar primeras fotos a álbumes
-  }));
+  // Inicializar con álbumes vacíos para evitar duplicación
+  const [photos, setPhotos] = useState([]);
+  const [albums, setAlbums] = useState(mockAlbums.map(album => ({...album, photoCount: 0})));
   
-  const [photos, setPhotos] = useState(initialPhotos);
-  const [albums, setAlbums] = useState(mockAlbums);
+  // Inicializar con algunas fotos de demo solo una vez
+  React.useEffect(() => {
+    const demoPhotos = mockPhotos.slice(0, 6).map((photo, index) => ({
+      ...photo,
+      id: photo.id + 1000, // IDs únicos
+      albumId: index < 3 ? 1 : index < 5 ? 2 : index < 6 ? 3 : null
+    }));
+    
+    setPhotos(demoPhotos);
+    
+    // Actualizar contadores de álbumes
+    setAlbums(prev => prev.map(album => ({
+      ...album,
+      photoCount: demoPhotos.filter(p => p.albumId === album.id).length
+    })));
+  }, []); // Solo una vez al inicializar
 
   const addPhoto = (photoData, albumId) => {
     const numericAlbumId = albumId ? parseInt(albumId) : null;
