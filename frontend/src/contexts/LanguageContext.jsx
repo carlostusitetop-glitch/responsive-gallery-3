@@ -5,6 +5,7 @@ const translations = {
     // Navigation
     home: 'Inicio',
     gallery: 'Galería',
+    albums: 'Álbumes',
     upload: 'Subir Fotos',
     admin: 'Admin',
     logout: 'Cerrar Sesión',
