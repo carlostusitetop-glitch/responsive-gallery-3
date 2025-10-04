@@ -163,7 +163,10 @@ const AlbumDetailPage = () => {
             <h2 className="text-2xl font-bold text-gray-900">Fotos del Álbum</h2>
             <div className="flex items-center space-x-4">
               {canUpload() && (
-                <Button className="bg-green-600 hover:bg-green-700">
+                <Button 
+                  className="bg-green-600 hover:bg-green-700"
+                  onClick={handleAddPhotos}
+                >
                   <Plus className="mr-2 h-4 w-4" />
                   Añadir Fotos
                 </Button>
