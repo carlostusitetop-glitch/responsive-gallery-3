@@ -81,7 +81,7 @@ const UploadPage = () => {
       }
       
       return {
-        id: Date.now() + index + Math.random(),
+        id: `file_${Date.now()}_${index}_${Math.random().toString(36).substr(2, 9)}`,
         file,
         name: file.name,
         size: file.size,
