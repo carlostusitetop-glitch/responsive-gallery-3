@@ -327,6 +327,74 @@ const PhotoModal = ({
             </div>
           </div>
 
+          {/* Zoom controls */}
+          {zoom > 1 && (
+            <div className="absolute top-20 right-4 z-30 bg-black/50 rounded-lg p-2 backdrop-blur-sm">
+              <div className="flex flex-col space-y-2">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="text-white hover:bg-white/20 h-8 w-8"
+                  onClick={zoomIn}
+                  disabled={zoom >= 5}
+                >
+                  <ZoomIn className="h-4 w-4" />
+                </Button>
+                <div className="text-white text-xs text-center px-1">
+                  {Math.round(zoom * 100)}%
+                </div>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="text-white hover:bg-white/20 h-8 w-8"
+                  onClick={zoomOut}
+                >
+                  <ZoomOut className="h-4 w-4" />
+                </Button>
+              </div>
+            </div>
+          )}
+
+          {/* Desktop zoom controls */}
+          <div className="hidden md:block absolute top-20 left-4 z-30">
+            <div className="bg-black/50 rounded-lg p-2 backdrop-blur-sm">
+              <div className="flex space-x-2">
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="text-white hover:bg-white/20 text-xs"
+                  onClick={zoomIn}
+                  disabled={zoom >= 5}
+                >
+                  <ZoomIn className="h-4 w-4 mr-1" />
+                  +
+                </Button>
+                <div className="text-white text-xs flex items-center px-2">
+                  {Math.round(zoom * 100)}%
+                </div>
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="text-white hover:bg-white/20 text-xs"
+                  onClick={zoomOut}
+                >
+                  <ZoomOut className="h-4 w-4 mr-1" />
+                  -
+                </Button>
+                {zoom > 1 && (
+                  <Button
+                    variant="ghost"
+                    size="sm"
+                    className="text-white hover:bg-white/20 text-xs"
+                    onClick={resetZoom}
+                  >
+                    Reset
+                  </Button>
+                )}
+              </div>
+            </div>
+          </div>
+
           {/* Bottom Actions - Instagram style */}
           <div className={`bg-black/80 backdrop-blur-sm p-4 transition-transform duration-300 ${showActions ? 'translate-y-0' : 'translate-y-full md:translate-y-0'}`}>
             <div className="flex items-center justify-between mb-3">
@@ -345,6 +413,29 @@ const PhotoModal = ({
                 <Button variant="ghost" size="icon" className="text-white hover:bg-white/10">
                   <Download className="h-6 w-6" />
                 </Button>
+                
+                {/* Zoom controls for mobile */}
+                <div className="md:hidden flex items-center space-x-2">
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="text-white hover:bg-white/10"
+                    onClick={zoomIn}
+                    disabled={zoom >= 5}
+                  >
+                    <ZoomIn className="h-5 w-5" />
+                  </Button>
+                  {zoom > 1 && (
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="text-white hover:bg-white/10"
+                      onClick={resetZoom}
+                    >
+                      <ZoomOut className="h-5 w-5" />
+                    </Button>
+                  )}
+                </div>
                 
                 {/* Botón eliminar - Solo admin */}
                 {canUpload() && (
