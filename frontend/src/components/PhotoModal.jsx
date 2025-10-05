@@ -205,8 +205,20 @@ const PhotoModal = ({
 
   useEffect(() => {
     document.addEventListener('keydown', handleKeyPress);
-    return () => document.removeEventListener('keydown', handleKeyPress);
-  }, [handleKeyPress]);
+    document.addEventListener('mousemove', handleMouseMove);
+    document.addEventListener('mouseup', handleMouseUp);
+    
+    return () => {
+      document.removeEventListener('keydown', handleKeyPress);
+      document.removeEventListener('mousemove', handleMouseMove);
+      document.removeEventListener('mouseup', handleMouseUp);
+    };
+  }, [handleKeyPress, isDragging, dragStart]);
+
+  // Reset zoom when photo changes
+  useEffect(() => {
+    resetZoom();
+  }, [photo?.id]);
 
   if (!photo) return null;
 
