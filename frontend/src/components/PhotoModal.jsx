@@ -38,6 +38,31 @@ const PhotoModal = ({
 
   // Swipe detection
   const minSwipeDistance = 50;
+  
+  // Helper functions for zoom
+  const resetZoom = () => {
+    setZoom(1);
+    setPosition({ x: 0, y: 0 });
+  };
+  
+  const getTouchDistance = (touches) => {
+    const dx = touches[0].clientX - touches[1].clientX;
+    const dy = touches[0].clientY - touches[1].clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  };
+  
+  const zoomIn = () => {
+    setZoom(prev => Math.min(prev * 1.2, 5));
+  };
+  
+  const zoomOut = () => {
+    const newZoom = zoom / 1.2;
+    if (newZoom <= 1) {
+      resetZoom();
+    } else {
+      setZoom(newZoom);
+    }
+  };
 
   const onTouchStart = (e) => {
     setTouchEnd(null);
