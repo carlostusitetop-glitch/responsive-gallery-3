@@ -461,9 +461,14 @@ const PhotoModal = ({
               </p>
             </div>
 
-            {/* Mobile swipe hint */}
-            <div className="md:hidden mt-2 text-center">
-              <p className="text-gray-400 text-xs">Desliza para navegar • Toca para mostrar/ocultar controles</p>
+            {/* Instructions */}
+            <div className="mt-2 text-center">
+              <p className="text-gray-400 text-xs md:hidden">
+                Pellizca para zoom • Desliza para navegar • Toca para mostrar/ocultar controles
+              </p>
+              <p className="text-gray-400 text-xs hidden md:block">
+                Rueda del mouse para zoom • Arrastra para mover • Flechas para navegar • +/- para zoom • 0 para reset
+              </p>
             </div>
           </div>
         </div>
