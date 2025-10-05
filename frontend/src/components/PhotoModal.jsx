@@ -65,25 +65,80 @@ const PhotoModal = ({
   };
 
   const onTouchStart = (e) => {
-    setTouchEnd(null);
-    setTouchStart(e.targetTouches[0].clientX);
+    if (e.touches.length === 2) {
+      // Pinch zoom start
+      const distance = getTouchDistance(e.touches);
+      setLastTouchDistance(distance);
+      setIsZooming(true);
+      e.preventDefault();
+    } else if (e.touches.length === 1) {
+      // Single touch for swipe/pan
+      setTouchEnd(null);
+      setTouchStart(e.targetTouches[0].clientX);
+      
+      if (zoom > 1) {
+        // Pan mode for zoomed image
+        setIsDragging(true);
+        setDragStart({
+          x: e.touches[0].clientX - position.x,
+          y: e.touches[0].clientY - position.y
+        });
+      }
+    }
   };
 
   const onTouchMove = (e) => {
-    setTouchEnd(e.targetTouches[0].clientX);
+    if (e.touches.length === 2 && isZooming) {
+      // Pinch zoom
+      e.preventDefault();
+      const distance = getTouchDistance(e.touches);
+      const scale = distance / lastTouchDistance;
+      const newZoom = Math.min(Math.max(zoom * scale, 1), 5);
+      
+      setZoom(newZoom);
+      setLastTouchDistance(distance);
+      
+      if (newZoom <= 1) {
+        setPosition({ x: 0, y: 0 });
+      }
+    } else if (e.touches.length === 1) {
+      if (zoom > 1 && isDragging) {
+        // Pan the zoomed image
+        e.preventDefault();
+        setPosition({
+          x: e.touches[0].clientX - dragStart.x,
+          y: e.touches[0].clientY - dragStart.y
+        });
+      } else {
+        // Regular swipe detection
+        setTouchEnd(e.targetTouches[0].clientX);
+      }
+    }
   };
 
-  const onTouchEnd = () => {
-    if (!touchStart || !touchEnd) return;
-    const distance = touchStart - touchEnd;
-    const isLeftSwipe = distance > minSwipeDistance;
-    const isRightSwipe = distance < -minSwipeDistance;
-
-    if (isLeftSwipe && hasNext) {
-      onNavigate('next');
+  const onTouchEnd = (e) => {
+    if (isZooming) {
+      setIsZooming(false);
+      return;
     }
-    if (isRightSwipe && hasPrevious) {
-      onNavigate('prev');
+    
+    if (isDragging) {
+      setIsDragging(false);
+      return;
+    }
+    
+    // Swipe navigation only if not zoomed
+    if (zoom <= 1 && touchStart && touchEnd) {
+      const distance = touchStart - touchEnd;
+      const isLeftSwipe = distance > minSwipeDistance;
+      const isRightSwipe = distance < -minSwipeDistance;
+
+      if (isLeftSwipe && hasNext) {
+        onNavigate('next');
+      }
+      if (isRightSwipe && hasPrevious) {
+        onNavigate('prev');
+      }
     }
   };
 
