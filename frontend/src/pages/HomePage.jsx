@@ -66,19 +66,25 @@ const HomePage = () => {
             <p className="text-xl md:text-2xl text-gray-200 mb-10 leading-relaxed drop-shadow-lg max-w-3xl mx-auto">
               {t('heroDescription')}
             </p>
-            <div className="flex flex-col sm:flex-row gap-6 justify-center">
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
               {canUpload() && (
                 <Link to="/upload">
-                  <Button size="lg" className="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 px-8 py-4 text-lg">
+                  <Button size="lg" className="w-full sm:w-auto bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800 shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300 px-6 py-4 text-lg">
                     <Upload className="mr-3 h-6 w-6" />
                     {t('uploadPhotos')}
                   </Button>
                 </Link>
               )}
               <Link to="/gallery">
-                <Button size="lg" variant="outline" className="w-full sm:w-auto border-white/30 text-white hover:bg-white hover:text-gray-900 shadow-xl backdrop-blur-sm bg-white/10 px-8 py-4 text-lg transform hover:scale-105 transition-all duration-300">
+                <Button size="lg" variant="outline" className="w-full sm:w-auto border-white/30 text-white hover:bg-white hover:text-gray-900 shadow-xl backdrop-blur-sm bg-white/10 px-6 py-4 text-lg transform hover:scale-105 transition-all duration-300">
                   <Grid3X3 className="mr-3 h-6 w-6" />
                   {t('viewGallery')}
+                </Button>
+              </Link>
+              <Link to="/albums">
+                <Button size="lg" variant="outline" className="w-full sm:w-auto border-white/30 text-white hover:bg-white hover:text-gray-900 shadow-xl backdrop-blur-sm bg-white/10 px-6 py-4 text-lg transform hover:scale-105 transition-all duration-300">
+                  <Album className="mr-3 h-6 w-6" />
+                  {t('viewAlbums') || 'Ver Álbumes'}
                 </Button>
               </Link>
             </div>
