@@ -40,8 +40,11 @@ export const PhotoProvider = ({ children }) => {
   const addPhoto = (photoData, albumId) => {
     const numericAlbumId = albumId ? parseInt(albumId) : null;
     
+    // Crear un ID verdaderamente único para evitar duplicaciones
+    const uniqueId = `photo_${Date.now()}_${Math.random().toString(36).substr(2, 9)}_${Math.floor(Math.random() * 10000)}`;
+    
     const newPhoto = {
-      id: Date.now() + Math.random(), // Hacer ID más único
+      id: uniqueId,
       url: photoData.preview || photoData.url,
       title: photoData.title || 'Foto sin título',
       category: photoData.category || 'uncategorized',
@@ -51,8 +54,23 @@ export const PhotoProvider = ({ children }) => {
       albumId: numericAlbumId
     };
 
-    console.log('Añadiendo foto:', newPhoto);
-    setPhotos(prev => [newPhoto, ...prev]);
+    console.log('Añadiendo foto con ID único:', newPhoto.id, newPhoto);
+    
+    // Verificar si la foto ya existe antes de añadirla
+    setPhotos(prev => {
+      const existingPhoto = prev.find(p => 
+        p.url === newPhoto.url && 
+        p.title === newPhoto.title && 
+        p.albumId === newPhoto.albumId
+      );
+      
+      if (existingPhoto) {
+        console.warn('Foto duplicada detectada, no se añadirá:', existingPhoto.id);
+        return prev; // No añadir si ya existe
+      }
+      
+      return [newPhoto, ...prev];
+    });
 
     // Si se añade a un álbum, actualizar el contador
     if (numericAlbumId) {
