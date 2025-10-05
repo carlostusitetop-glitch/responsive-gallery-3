@@ -101,3 +101,61 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "El usuario reporta 3 problemas: 1) Las fotos se siguen duplicando al subirlas, 2) Quiere agregar un botón 'Ver Álbumes' al lado del botón 'Ver Galería' en la página de inicio, 3) Quiere implementar funcionalidad de zoom con gestos táctiles en móvil y con mouse en PC para las fotos en el modal."
+
+frontend:
+  - task: "Fix photo duplication on upload"
+    implemented: false
+    working: false
+    file: "src/contexts/PhotoContext.jsx, src/pages/UploadPage.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: false
+        - agent: "user"
+        - comment: "User reports photos are still duplicating when uploaded"
+
+  - task: "Add Albums button next to Gallery button on homepage"
+    implemented: false
+    working: false
+    file: "src/pages/HomePage.jsx"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+        - working: false
+        - agent: "user"
+        - comment: "User wants Albums button next to Gallery button on homepage"
+
+  - task: "Implement photo zoom with touch gestures (mobile) and mouse (desktop)"
+    implemented: false
+    working: false
+    file: "src/components/PhotoModal.jsx"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+        - working: false
+        - agent: "user"
+        - comment: "User wants zoom functionality with touch gestures on mobile and mouse on desktop"
+
+metadata:
+  created_by: "main_agent"
+  version: "1.0"
+  test_sequence: 1
+  run_ui: true
+
+test_plan:
+  current_focus:
+    - "Fix photo duplication on upload"
+    - "Add Albums button next to Gallery button on homepage"
+    - "Implement photo zoom with touch gestures (mobile) and mouse (desktop)"
+  stuck_tasks: []
+  test_all: false
+  test_priority: "high_first"
+
+agent_communication:
+    - agent: "main"
+    - message: "Starting to address user reported issues: photo duplication, missing Albums button on homepage, and missing zoom functionality in photo modal"
