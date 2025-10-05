@@ -393,7 +393,7 @@ const UploadPage = () => {
                   onClick={() => {
                     // Agregar foto de prueba
                     const demoFile = {
-                      id: Date.now() + Math.random(),
+                      id: `demo_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`,
                       name: 'camion-demo.jpg',
                       size: 2048000,
                       preview: 'https://images.unsplash.com/photo-1558618047-3c8c76ca7d13?w=400',
