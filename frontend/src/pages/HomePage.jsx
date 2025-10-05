@@ -145,21 +145,31 @@ const HomePage = () => {
           <p className="text-xl text-blue-100 mb-8">
             {t('startUploading')}
           </p>
-          {canUpload() ? (
-            <Link to="/upload">
-              <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100">
-                <Upload className="mr-2 h-5 w-5" />
-                {t('startNow')}
-              </Button>
-            </Link>
-          ) : (
-            <Link to="/gallery">
-              <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100">
-                <Grid3X3 className="mr-2 h-5 w-5" />
-                {t('viewGallery')}
-              </Button>
-            </Link>
-          )}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center">
+            {canUpload() ? (
+              <Link to="/upload">
+                <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100">
+                  <Upload className="mr-2 h-5 w-5" />
+                  {t('startNow')}
+                </Button>
+              </Link>
+            ) : (
+              <>
+                <Link to="/gallery">
+                  <Button size="lg" className="bg-white text-blue-600 hover:bg-gray-100">
+                    <Grid3X3 className="mr-2 h-5 w-5" />
+                    {t('viewGallery')}
+                  </Button>
+                </Link>
+                <Link to="/albums">
+                  <Button size="lg" variant="outline" className="border-white text-white hover:bg-white hover:text-blue-600">
+                    <Album className="mr-2 h-5 w-5" />
+                    {t('viewAlbums') || 'Ver Álbumes'}
+                  </Button>
+                </Link>
+              </>
+            )}
+          </div>
         </div>
       </section>
     </div>
