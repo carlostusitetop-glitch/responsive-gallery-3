@@ -264,19 +264,28 @@ const PhotoModal = ({
             </Button>
           </div>
 
-          {/* Photo area - Touch enabled */}
+          {/* Photo area - Touch and zoom enabled */}
           <div 
-            className="flex-1 flex items-center justify-center relative"
+            ref={containerRef}
+            className="flex-1 flex items-center justify-center relative overflow-hidden"
             onTouchStart={onTouchStart}
             onTouchMove={onTouchMove}
             onTouchEnd={onTouchEnd}
-            onClick={() => setShowActions(!showActions)}
+            onWheel={handleWheel}
+            onClick={() => zoom <= 1 && setShowActions(!showActions)}
+            style={{ cursor: zoom > 1 ? (isDragging ? 'grabbing' : 'grab') : 'pointer' }}
           >
             <img
+              ref={imageRef}
               src={photo.url}
               alt={photo.title}
-              className="max-w-full max-h-full object-contain"
+              className="max-w-full max-h-full object-contain transition-transform duration-200"
               draggable={false}
+              onMouseDown={handleMouseDown}
+              style={{
+                transform: `scale(${zoom}) translate(${position.x / zoom}px, ${position.y / zoom}px)`,
+                cursor: zoom > 1 ? (isDragging ? 'grabbing' : 'grab') : 'pointer'
+              }}
             />
 
             {/* Swipe indicators - only on touch devices */}
