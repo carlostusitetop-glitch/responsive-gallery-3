@@ -17,6 +17,7 @@ const translations = {
     heroDescription: 'Sube, organiza y gestiona todas tus fotos de camiones en un solo lugar. Accede desde cualquier dispositivo, en cualquier momento.',
     uploadPhotos: 'Subir Fotos',
     viewGallery: 'Ver Galería',
+    viewAlbums: 'Ver Álbumes',
     whyChoose: '¿Por qué elegir TruckGallery?',
     whyChooseSubtitle: 'Diseñado específicamente para entusiastas y profesionales del mundo de los camiones',
     
