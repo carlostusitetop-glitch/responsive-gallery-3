@@ -142,21 +142,66 @@ const PhotoModal = ({
     }
   };
 
+  // Mouse events for zoom and pan
+  const handleWheel = useCallback((e) => {
+    e.preventDefault();
+    const delta = e.deltaY > 0 ? 0.9 : 1.1;
+    const newZoom = Math.min(Math.max(zoom * delta, 1), 5);
+    
+    if (newZoom <= 1) {
+      resetZoom();
+    } else {
+      setZoom(newZoom);
+    }
+  }, [zoom]);
+
+  const handleMouseDown = (e) => {
+    if (zoom > 1) {
+      setIsDragging(true);
+      setDragStart({
+        x: e.clientX - position.x,
+        y: e.clientY - position.y
+      });
+    }
+  };
+
+  const handleMouseMove = (e) => {
+    if (isDragging && zoom > 1) {
+      setPosition({
+        x: e.clientX - dragStart.x,
+        y: e.clientY - dragStart.y
+      });
+    }
+  };
+
+  const handleMouseUp = () => {
+    setIsDragging(false);
+  };
+
   // Navegación con teclado
   const handleKeyPress = useCallback((event) => {
-    if (!isOpen || !onNavigate) return;
+    if (!isOpen) return;
     
-    if (event.key === 'ArrowLeft') {
+    if (event.key === 'ArrowLeft' && zoom <= 1) {
       event.preventDefault();
-      onNavigate('prev');
-    } else if (event.key === 'ArrowRight') {
+      onNavigate && onNavigate('prev');
+    } else if (event.key === 'ArrowRight' && zoom <= 1) {
       event.preventDefault();
-      onNavigate('next');
+      onNavigate && onNavigate('next');
     } else if (event.key === 'Escape') {
       event.preventDefault();
       onClose();
+    } else if (event.key === '=' || event.key === '+') {
+      event.preventDefault();
+      zoomIn();
+    } else if (event.key === '-') {
+      event.preventDefault();
+      zoomOut();
+    } else if (event.key === '0') {
+      event.preventDefault();
+      resetZoom();
     }
-  }, [isOpen, onNavigate, onClose]);
+  }, [isOpen, onNavigate, onClose, zoom]);
 
   useEffect(() => {
     document.addEventListener('keydown', handleKeyPress);
