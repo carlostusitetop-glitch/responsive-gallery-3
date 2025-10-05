@@ -22,6 +22,19 @@ const PhotoModal = ({
   const [touchStart, setTouchStart] = useState(null);
   const [touchEnd, setTouchEnd] = useState(null);
   const [showActions, setShowActions] = useState(false);
+  
+  // Zoom states
+  const [zoom, setZoom] = useState(1);
+  const [position, setPosition] = useState({ x: 0, y: 0 });
+  const [isDragging, setIsDragging] = useState(false);
+  const [dragStart, setDragStart] = useState({ x: 0, y: 0 });
+  
+  // Touch zoom states
+  const [lastTouchDistance, setLastTouchDistance] = useState(0);
+  const [isZooming, setIsZooming] = useState(false);
+  
+  const imageRef = useRef(null);
+  const containerRef = useRef(null);
 
   // Swipe detection
   const minSwipeDistance = 50;
