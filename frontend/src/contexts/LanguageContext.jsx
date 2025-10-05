@@ -154,6 +154,7 @@ const translations = {
     heroDescription: 'Faça upload, organize e gerencie todas suas fotos de caminhões em um só lugar. Acesse de qualquer dispositivo, a qualquer momento.',
     uploadPhotos: 'Enviar Fotos',
     viewGallery: 'Ver Galeria',
+    viewAlbums: 'Ver Álbuns',
     whyChoose: 'Por que escolher TruckGallery?',
     whyChooseSubtitle: 'Projetado especificamente para entusiastas e profissionais do mundo dos caminhões',
     
