@@ -106,8 +106,8 @@ user_problem_statement: "El usuario reporta 3 problemas: 1) Las fotos se siguen 
 
 frontend:
   - task: "Fix photo duplication on upload"
-    implemented: false
-    working: false
+    implemented: true
+    working: "NA"
     file: "src/contexts/PhotoContext.jsx, src/pages/UploadPage.jsx"
     stuck_count: 0
     priority: "high"
@@ -116,11 +116,14 @@ frontend:
         - working: false
         - agent: "user"
         - comment: "User reports photos are still duplicating when uploaded"
+        - working: "NA"
+        - agent: "main"
+        - comment: "Fixed photo duplication by using lazy initialization, better ID generation, and duplicate detection logic"
 
   - task: "Add Albums button next to Gallery button on homepage"
-    implemented: false
-    working: false
-    file: "src/pages/HomePage.jsx"
+    implemented: true
+    working: "NA"
+    file: "src/pages/HomePage.jsx, src/contexts/LanguageContext.jsx"
     stuck_count: 0
     priority: "medium"
     needs_retesting: true
@@ -128,10 +131,13 @@ frontend:
         - working: false
         - agent: "user"
         - comment: "User wants Albums button next to Gallery button on homepage"
+        - working: "NA"
+        - agent: "main"
+        - comment: "Added Albums button next to Gallery button in hero and CTA sections, including translations"
 
   - task: "Implement photo zoom with touch gestures (mobile) and mouse (desktop)"
-    implemented: false
-    working: false
+    implemented: true
+    working: "NA"
     file: "src/components/PhotoModal.jsx"
     stuck_count: 0
     priority: "high"
@@ -140,6 +146,9 @@ frontend:
         - working: false
         - agent: "user"
         - comment: "User wants zoom functionality with touch gestures on mobile and mouse on desktop"
+        - working: "NA"
+        - agent: "main"
+        - comment: "Implemented comprehensive zoom functionality: pinch-to-zoom for mobile, mouse wheel zoom for desktop, pan support, zoom controls, keyboard shortcuts (+/-/0)"
 
 metadata:
   created_by: "main_agent"
