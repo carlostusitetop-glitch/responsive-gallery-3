@@ -12,26 +12,30 @@ export const usePhoto = () => {
 };
 
 export const PhotoProvider = ({ children }) => {
-  // Inicializar con álbumes vacíos para evitar duplicación
-  const [photos, setPhotos] = useState([]);
-  const [albums, setAlbums] = useState(mockAlbums.map(album => ({...album, photoCount: 0})));
-  
-  // Inicializar con algunas fotos de demo solo una vez
-  useEffect(() => {
+  // Estado inicial con valores por defecto
+  const [photos, setPhotos] = useState(() => {
+    // Inicializar fotos demo solo una vez usando lazy initialization
     const demoPhotos = mockPhotos.slice(0, 6).map((photo, index) => ({
       ...photo,
-      id: photo.id + 1000, // IDs únicos
+      id: `demo_${photo.id}_${Date.now()}_${index}`, // IDs únicos garantizados
       albumId: index < 3 ? 1 : index < 5 ? 2 : index < 6 ? 3 : null
     }));
-    
-    setPhotos(demoPhotos);
-    
-    // Actualizar contadores de álbumes
-    setAlbums(prev => prev.map(album => ({
+    return demoPhotos;
+  });
+  
+  const [albums, setAlbums] = useState(() => {
+    // Calcular contadores iniciales usando lazy initialization
+    const demoPhotos = mockPhotos.slice(0, 6);
+    return mockAlbums.map(album => ({
       ...album,
-      photoCount: demoPhotos.filter(p => p.albumId === album.id).length
-    })));
-  }, []); // Solo una vez al inicializar
+      photoCount: demoPhotos.filter((_, index) => {
+        const albumId = index < 3 ? 1 : index < 5 ? 2 : index < 6 ? 3 : null;
+        return albumId === album.id;
+      }).length
+    }));
+  });
+  
+  // Removed useEffect to prevent re-initialization
 
   const addPhoto = (photoData, albumId) => {
     const numericAlbumId = albumId ? parseInt(albumId) : null;
